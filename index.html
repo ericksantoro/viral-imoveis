@@ -6,39 +6,14 @@
 <title>Viral Trends — Imóveis BR</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#09090b;--surface:#141417;--surface2:#1c1c21;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --text:#ececec;--text2:#888;--text3:#4a4a55;
-  --accent:#e8c97a;--accent-dim:rgba(232,201,122,0.12);--accent-border:rgba(232,201,122,0.25);
-  --green:#4ade80;--red:#f87171;--blue:#93c5fd;
-  --mono:'DM Mono',monospace;--sans:'Instrument Sans',sans-serif;
-}
+:root{--bg:#09090b;--surface:#141417;--surface2:#1c1c21;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#ececec;--text2:#888;--text3:#4a4a55;--accent:#e8c97a;--accent-dim:rgba(232,201,122,0.12);--accent-border:rgba(232,201,122,0.25);--green:#4ade80;--red:#f87171;--blue:#93c5fd;--pink:#f472b6;--mono:'DM Mono',monospace;--sans:'Instrument Sans',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;font-size:14px;line-height:1.5}
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
-a{text-decoration:none;color:inherit}
-
-/* TOAST */
-.toast{
-  position:fixed;bottom:24px;right:24px;
-  background:#1c1c21;border:1px solid var(--accent-border);
-  color:var(--accent);font-family:var(--mono);font-size:12px;
-  padding:10px 18px;border-radius:8px;
-  opacity:0;transform:translateY(10px);
-  transition:all .25s;pointer-events:none;z-index:9999;
-}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.toast{position:fixed;bottom:24px;right:24px;background:#1c1c21;border:1px solid var(--accent-border);color:var(--accent);font-family:var(--mono);font-size:12px;padding:10px 18px;border-radius:8px;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none;z-index:9999}
 .toast.show{opacity:1;transform:translateY(0)}
-
 .layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-
-/* SIDEBAR */
-.sidebar{
-  background:var(--surface);border-right:1px solid var(--border);
-  padding:20px 0;position:sticky;top:0;height:100vh;
-  overflow-y:auto;display:flex;flex-direction:column;
-}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
 .logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:18px}
 .logo-sup{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
 .logo-name{font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.03em}
@@ -46,185 +21,39 @@ a{text-decoration:none;color:inherit}
 .live-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;color:var(--green);margin-top:6px}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{box-shadow:0 0 0 5px rgba(74,222,128,0)}}
-
 .sb-section{padding:0 12px;margin-bottom:20px}
 .sb-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.16em;text-transform:uppercase;padding:0 8px;margin-bottom:7px}
-
-.sub-btn{
-  display:flex;align-items:center;gap:9px;width:100%;
-  padding:9px 10px;border-radius:7px;border:none;
-  background:transparent;color:var(--text2);
-  font-family:var(--sans);font-size:13px;
-  cursor:pointer;text-align:left;transition:all .14s;
-  margin-bottom:2px;position:relative;
-}
+.sub-btn{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:7px;border:none;background:transparent;color:var(--text2);font-family:var(--sans);font-size:13px;cursor:pointer;text-align:left;transition:all .14s;margin-bottom:2px;position:relative}
 .sub-btn:hover{background:var(--surface2);color:var(--text)}
 .sub-btn.active{background:var(--surface2);color:var(--text)}
-.sub-btn.active::before{
-  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:3px;height:55%;border-radius:0 3px 3px 0;background:var(--accent)
-}
-.sub-icon{font-size:15px}
-.sub-badge{
-  margin-left:auto;font-family:var(--mono);font-size:9px;
-  padding:2px 6px;border-radius:4px;
-  background:rgba(255,255,255,.05);color:var(--text3)
-}
+.sub-btn.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:55%;border-radius:0 3px 3px 0;background:var(--accent)}
+.sub-badge{margin-left:auto;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.05);color:var(--text3)}
 .sub-btn.active .sub-badge{background:var(--accent-dim);color:var(--accent)}
-
 .ptoggle{display:flex;gap:3px;padding:3px;background:var(--surface2);border-radius:8px}
-.ptog{
-  flex:1;padding:6px 0;border:none;border-radius:6px;
-  background:transparent;color:var(--text2);
-  font-family:var(--sans);font-size:11px;cursor:pointer;
-  transition:all .14s;text-align:center
-}
+.ptog{flex:1;padding:6px 0;border:none;border-radius:6px;background:transparent;color:var(--text2);font-family:var(--sans);font-size:11px;cursor:pointer;transition:all .14s;text-align:center}
 .ptog.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.5)}
-
-.alert-mini{
-  font-size:12px;color:#fb923c;
-  padding:8px 10px;background:rgba(251,146,60,.07);
-  border-radius:6px;border:1px solid rgba(251,146,60,.18);line-height:1.45
-}
-.alert-mini strong{font-weight:600}
-
-/* Links de plataforma na sidebar */
 .plat-links{display:flex;flex-direction:column;gap:5px}
-.plat-link{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 10px;border-radius:7px;
-  border:1px solid var(--border);
-  color:var(--text2);font-size:12px;
-  transition:all .14s;cursor:pointer;
-  background:transparent;
-}
+.plat-link{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);color:var(--text2);font-size:12px;transition:all .14s;cursor:pointer}
 .plat-link:hover{border-color:var(--border2);color:var(--text);background:var(--surface2)}
-.plat-link-icon{font-size:14px}
-
+.alert-mini{font-size:12px;color:#fb923c;padding:8px 10px;background:rgba(251,146,60,.07);border-radius:6px;border:1px solid rgba(251,146,60,.18);line-height:1.45}
+.alert-mini strong{font-weight:600}
 .sb-footer{margin-top:auto;padding:14px 20px 0;border-top:1px solid var(--border)}
 .sb-foot-text{font-family:var(--mono);font-size:10px;color:var(--text3);line-height:1.7}
-
-/* MAIN */
 .main{padding:24px 28px;overflow-x:hidden}
-
 .main-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:14px;flex-wrap:wrap}
 .mh-left h1{font-size:21px;font-weight:600;letter-spacing:-.03em;color:var(--text);margin-bottom:3px}
 .mh-left p{font-size:12px;color:var(--text2)}
 .mh-right{display:flex;gap:7px;flex-wrap:wrap}
-
-.btn{
-  padding:7px 14px;border-radius:7px;
-  font-family:var(--sans);font-size:12px;font-weight:500;
-  cursor:pointer;transition:all .14s;
-  border:1px solid var(--border2);
-  background:var(--surface);color:var(--text2)
-}
+.btn{padding:7px 14px;border-radius:7px;font-family:var(--sans);font-size:12px;font-weight:500;cursor:pointer;transition:all .14s;border:1px solid var(--border2);background:var(--surface);color:var(--text2)}
 .btn:hover{background:var(--surface2);color:var(--text)}
 .btn.gold{background:var(--accent);color:#111;border-color:transparent;font-weight:600}
 .btn.gold:hover{opacity:.88}
-
-/* ALERT */
-.alert-bar{
-  display:flex;align-items:center;gap:11px;
-  padding:10px 14px;
-  background:rgba(232,201,122,.07);border:1px solid var(--accent-border);
-  border-radius:8px;margin-bottom:20px
-}
+.alert-bar{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(232,201,122,.07);border:1px solid var(--accent-border);border-radius:8px;margin-bottom:20px}
 .alert-bar-text{font-size:13px;color:var(--accent);flex:1;line-height:1.5}
 .alert-bar-text strong{font-weight:600}
-.alert-close{color:var(--text3);cursor:pointer;font-size:12px;transition:color .12s}
+.alert-close{color:var(--text3);cursor:pointer;font-size:12px}
 .alert-close:hover{color:var(--text2)}
-
-/* METRICS */
-.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px;margin-bottom:22px}
-.metric{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:14px 16px;position:relative;overflow:hidden
-}
-.metric::after{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--accent),transparent);opacity:.7
-}
-.metric-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.metric-val{font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.03em;margin-bottom:3px}
-.metric-sub{font-size:11px;color:var(--text2)}
-.metric-sub.up{color:var(--green);font-weight:500}
-
-/* PANELS */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
-@media(max-width:800px){.two-col{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
-.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
-.panel-title{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em}
-.panel-link{font-size:11px;color:var(--text3);cursor:pointer;transition:color .12s}
-.panel-link:hover{color:var(--accent)}
-
-/* TREND ITEMS */
-.trend-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
-.trend-item:last-child{border-bottom:none}
-.t-rank{font-family:var(--mono);font-size:11px;color:var(--text3);width:16px;flex-shrink:0;text-align:right}
-.t-icon{width:32px;height:32px;border-radius:7px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.t-info{flex:1;min-width:0}
-.t-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t-sub{font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:1px}
-.viral-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:20px;flex-shrink:0;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
-.new-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:20px;flex-shrink:0;background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.2)}
-
-/* Link buttons nos itens */
-.t-actions{display:flex;gap:4px;flex-shrink:0}
-.t-btn{
-  font-family:var(--mono);font-size:9px;padding:3px 7px;
-  border-radius:5px;border:1px solid var(--border2);
-  background:transparent;color:var(--text3);
-  cursor:pointer;transition:all .12s;white-space:nowrap;
-}
-.t-btn:hover{border-color:var(--accent-border);color:var(--accent);background:var(--accent-dim)}
-.t-btn.tik:hover{border-color:rgba(255,255,255,.2);color:var(--text);background:rgba(255,255,255,.05)}
-.t-btn.ig:hover{border-color:rgba(244,114,182,.3);color:#f472b6;background:rgba(244,114,182,.08)}
-
-/* SECTION HEADER */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
-.section-title{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em}
-
-/* VIDEO GRID */
-.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:22px}
-.video-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;overflow:hidden;transition:all .14s
-}
-.video-card:hover{border-color:var(--border2);transform:translateY(-2px)}
-.video-thumb{
-  height:95px;display:flex;align-items:center;justify-content:center;
-  font-size:30px;position:relative;background:var(--surface2)
-}
-.video-plat-badge{
-  position:absolute;top:6px;left:6px;font-family:var(--mono);font-size:9px;
-  padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.7);color:var(--text2)
-}
-.video-views{
-  position:absolute;bottom:5px;right:6px;
-  font-family:var(--mono);font-size:10px;font-weight:500;
-  background:rgba(0,0,0,.75);color:#fff;padding:2px 6px;border-radius:4px
-}
-.video-info{padding:9px 11px}
-.video-creator{font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px}
-.video-desc{font-size:11px;color:var(--text2);line-height:1.4;margin-bottom:7px}
-.video-btns{display:flex;gap:4px;flex-wrap:wrap}
-.vbtn{
-  font-family:var(--mono);font-size:9px;padding:3px 8px;
-  border-radius:5px;border:1px solid var(--border2);
-  background:transparent;color:var(--text3);cursor:pointer;transition:all .12s;
-}
-.vbtn:hover{background:var(--surface2);color:var(--text);border-color:var(--border2)}
-.vbtn.tiktok:hover{color:#fff;border-color:rgba(255,255,255,.2)}
-.vbtn.insta:hover{color:#f472b6;border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
-
-/* OPP BANNER */
-.opp-banner{
-  background:var(--surface);border:1px solid var(--accent-border);
-  border-radius:12px;padding:16px 18px;margin-bottom:22px;
-  display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px
-}
+.opp-banner{background:var(--surface);border:1px solid var(--accent-border);border-radius:12px;padding:16px 18px;margin-bottom:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 @media(max-width:700px){.opp-banner{grid-template-columns:1fr}}
 .opp-item{display:flex;align-items:flex-start;gap:10px}
 .opp-num{font-size:26px;font-weight:600;color:var(--accent);letter-spacing:-.04em;flex-shrink:0;line-height:1}
@@ -232,82 +61,102 @@ a{text-decoration:none;color:inherit}
 .opp-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
 .opp-desc{font-size:12px;color:var(--text2);line-height:1.5}
 .opp-divider{border:none;border-left:1px solid var(--border);margin:0}
-@media(max-width:700px){.opp-divider{display:none}}
-
-/* IDEAS */
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px;margin-bottom:22px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.metric::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.7}
+.metric-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.metric-val{font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.03em;margin-bottom:3px}
+.metric-sub{font-size:11px;color:var(--text2)}
+.metric-sub.up{color:var(--green);font-weight:500}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+@media(max-width:800px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.panel-title{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em}
+.panel-link{font-size:11px;color:var(--text3);cursor:pointer;transition:color .12s}
+.panel-link:hover{color:var(--accent)}
+.trend-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.trend-item:last-child{border-bottom:none}
+.t-rank{font-family:var(--mono);font-size:11px;color:var(--text3);width:16px;flex-shrink:0;text-align:right}
+.t-img{width:36px;height:36px;border-radius:7px;object-fit:cover;flex-shrink:0;background:var(--surface2)}
+.t-info{flex:1;min-width:0}
+.t-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-sub{font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:1px}
+.viral-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:20px;flex-shrink:0;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
+.new-pill{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:20px;flex-shrink:0;background:rgba(74,222,128,.08);color:var(--green);border:1px solid rgba(74,222,128,.2)}
+.t-actions{display:flex;gap:4px;flex-shrink:0}
+.t-btn{font-family:var(--mono);font-size:9px;padding:3px 7px;border-radius:5px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;transition:all .12s;white-space:nowrap}
+.t-btn:hover{color:var(--text);background:var(--surface2)}
+.t-btn.yt:hover{color:var(--red);border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
+.t-btn.ig:hover{color:var(--pink);border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.section-title{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:22px}
+.video-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .14s}
+.video-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.video-thumb-wrap{position:relative}
+.video-thumb{width:100%;height:105px;object-fit:cover;display:block;background:var(--surface2)}
+.video-plat-badge{position:absolute;top:6px;left:6px;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.75);color:#ccc}
+.video-info{padding:9px 11px}
+.video-type{font-family:var(--mono);font-size:9px;color:var(--text3);margin-bottom:4px}
+.video-desc{font-size:12px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:7px}
+.video-btns{display:flex;gap:4px;flex-wrap:wrap}
+.vbtn{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:5px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;transition:all .12s}
+.vbtn:hover{background:var(--surface2);color:var(--text)}
+.vbtn.insta:hover{color:var(--pink);border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
+.vbtn.ytb:hover{color:var(--red);border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
+.creators-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.creator-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .14s}
+.creator-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.creator-cover{width:100%;height:70px;object-fit:cover;background:var(--surface2);display:block}
+.creator-body{padding:12px}
+.creator-avatar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.creator-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--surface2);border:2px solid var(--bg);flex-shrink:0}
+.creator-name{font-size:13px;font-weight:600;color:var(--text)}
+.creator-handle{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:1px}
+.creator-stats{display:flex;gap:10px;margin-bottom:7px}
+.creator-stat{font-family:var(--mono);font-size:10px;color:var(--text2)}
+.creator-stat span{color:var(--accent);font-weight:500}
+.creator-desc{font-size:11px;color:var(--text2);line-height:1.45;margin-bottom:9px}
+.creator-btns{display:flex;gap:5px}
+.cr-btn{flex:1;font-family:var(--mono);font-size:10px;padding:5px 0;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .12s;text-align:center}
+.cr-btn:hover{color:var(--text);background:var(--surface2)}
+.cr-btn.ig:hover{color:var(--pink);border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
 .ideas-list{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
-.idea-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:14px 16px;
-  display:flex;gap:13px;align-items:flex-start;transition:all .14s
-}
-.idea-card:hover{border-color:var(--border2);background:var(--surface2)}
-.idea-icon{
-  width:38px;height:38px;border-radius:9px;
-  background:var(--surface2);display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex-shrink:0
-}
-.idea-body{flex:1}
-.idea-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
-.idea-hook-box{
-  background:var(--surface2);border:1px solid var(--accent-border);
-  border-radius:7px;padding:8px 11px;margin-bottom:8px;
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px
-}
+.idea-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .14s}
+.idea-card:hover{border-color:var(--border2)}
+.idea-img{width:100%;height:120px;object-fit:cover;display:block;background:var(--surface2)}
+.idea-body{padding:14px 16px}
+.idea-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.idea-hook-box{background:var(--surface2);border:1px solid var(--accent-border);border-radius:7px;padding:8px 11px;margin-bottom:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .idea-hook-text{font-family:var(--mono);font-size:11px;color:var(--accent);line-height:1.5;flex:1}
-.copy-btn{
-  font-family:var(--mono);font-size:9px;padding:3px 8px;
-  border-radius:5px;border:1px solid var(--accent-border);
-  background:var(--accent-dim);color:var(--accent);
-  cursor:pointer;transition:all .12s;white-space:nowrap;flex-shrink:0
-}
+.copy-btn{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:5px;border:1px solid var(--accent-border);background:var(--accent-dim);color:var(--accent);cursor:pointer;transition:all .12s;white-space:nowrap;flex-shrink:0}
 .copy-btn:hover{background:var(--accent);color:#111}
 .idea-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:8px}
-.idea-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.idea-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
 .tag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--border2);color:var(--text3)}
 .tag.gold{border-color:var(--accent-border);color:var(--accent);background:var(--accent-dim)}
 .tag.grn{border-color:rgba(74,222,128,.2);color:var(--green);background:rgba(74,222,128,.06)}
 .tag.blu{border-color:rgba(147,197,253,.2);color:var(--blue);background:rgba(147,197,253,.06)}
 .idea-actions{display:flex;gap:6px;flex-wrap:wrap}
-.ia-btn{
-  font-family:var(--mono);font-size:10px;padding:4px 10px;
-  border-radius:6px;border:1px solid var(--border2);
-  background:transparent;color:var(--text2);cursor:pointer;transition:all .12s;
-}
-.ia-btn:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
-.ia-btn.tik:hover{color:#fff;border-color:rgba(255,255,255,.2)}
-.ia-btn.ig:hover{color:#f472b6;border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
-.ia-btn.yt:hover{color:#f87171;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
-
-/* FOOTER */
+.ia-btn{font-family:var(--mono);font-size:10px;padding:5px 11px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .12s}
+.ia-btn:hover{color:var(--text);background:var(--surface2)}
+.ia-btn.ig:hover{color:var(--pink);border-color:rgba(244,114,182,.3);background:rgba(244,114,182,.06)}
+.ia-btn.yt:hover{color:var(--red);border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
 .dash-footer{padding:14px 0 8px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text3);text-align:center}
-
-/* SPIN */
 @keyframes spin{to{transform:rotate(360deg)}}
-.spin{display:inline-block;animation:spin .8s linear infinite}
-
-/* RESPONSIVE */
-@media(max-width:700px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .main{padding:16px}
-}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{display:none}.main{padding:16px}}
 </style>
 </head>
 <body>
-
-<div class="toast" id="toast">✓ Copiado!</div>
-
+<div class="toast" id="toast">✓ Hook copiado!</div>
 <div class="layout">
-
-<!-- SIDEBAR -->
 <aside class="sidebar">
   <div class="logo">
     <div class="logo-sup">Dashboard</div>
     <div class="logo-name">Viral <span>Imóveis</span></div>
     <div class="live-pill"><span class="live-dot"></span> ao vivo</div>
   </div>
-
   <div class="sb-section">
     <div class="sb-label">Plataforma</div>
     <div class="ptoggle">
@@ -316,620 +165,210 @@ a{text-decoration:none;color:inherit}
       <button class="ptog" onclick="setPlatform('reels',this)">Reels</button>
     </div>
   </div>
-
   <div class="sb-section">
     <div class="sb-label">Sub-nicho</div>
-    <button class="sub-btn active" onclick="setSub('geral',this)">
-      <span class="sub-icon">🏠</span> Geral — Imóveis
-      <span class="sub-badge">+viral</span>
-    </button>
-    <button class="sub-btn" onclick="setSub('comprar',this)">
-      <span class="sub-icon">🔑</span> Comprar imóvel
-      <span class="sub-badge">quente</span>
-    </button>
-    <button class="sub-btn" onclick="setSub('investimento',this)">
-      <span class="sub-icon">📊</span> Investimento
-      <span class="sub-badge">+31%</span>
-    </button>
-    <button class="sub-btn" onclick="setSub('aluguel',this)">
-      <span class="sub-icon">🏢</span> Aluguel / Renda
-      <span class="sub-badge">novo</span>
-    </button>
-    <button class="sub-btn" onclick="setSub('corretor',this)">
-      <span class="sub-icon">👔</span> Corretor / CRECI
-      <span class="sub-badge">cresce</span>
-    </button>
+    <button class="sub-btn active" onclick="setSub('geral',this)">🏠 Geral — Imóveis<span class="sub-badge">+viral</span></button>
+    <button class="sub-btn" onclick="setSub('comprar',this)">🔑 Comprar imóvel<span class="sub-badge">quente</span></button>
+    <button class="sub-btn" onclick="setSub('investimento',this)">📊 Investimento<span class="sub-badge">+31%</span></button>
+    <button class="sub-btn" onclick="setSub('aluguel',this)">🏢 Aluguel / Renda<span class="sub-badge">novo</span></button>
+    <button class="sub-btn" onclick="setSub('corretor',this)">👔 Corretor / CRECI<span class="sub-badge">cresce</span></button>
   </div>
-
   <div class="sb-section">
-    <div class="sb-label">Explorar plataformas</div>
+    <div class="sb-label">Explorar ao vivo</div>
     <div class="plat-links">
-      <div class="plat-link" onclick="openLink('https://www.tiktok.com/search?q=imoveis+brasil')">
-        <span class="plat-link-icon">🎵</span> TikTok — Imóveis BR
-      </div>
-      <div class="plat-link" onclick="openLink('https://www.instagram.com/explore/tags/imoveisbrasil/')">
-        <span class="plat-link-icon">📸</span> Reels — #ImóveisBrasil
-      </div>
-      <div class="plat-link" onclick="openLink('https://trends.google.com.br/trends/explore?q=comprar+imovel&geo=BR')">
-        <span class="plat-link-icon">📈</span> Google Trends — BR
-      </div>
+      <div class="plat-link" onclick="openLink('https://www.tiktok.com/search?q=imoveis+brasil&type=video')">🎵 TikTok — Imóveis BR</div>
+      <div class="plat-link" onclick="openLink('https://www.instagram.com/explore/tags/imoveisbrasil/')">📸 Reels — #ImóveisBrasil</div>
+      <div class="plat-link" onclick="openLink('https://www.youtube.com/results?search_query=imoveis+brasil+2025')">▶ YouTube — Imóveis 2025</div>
+      <div class="plat-link" onclick="openLink('https://trends.google.com.br/trends/explore?q=comprar+imovel&geo=BR')">📈 Google Trends BR</div>
     </div>
   </div>
-
   <div class="sb-section">
     <div class="sb-label">Alerta ativo</div>
     <div class="alert-mini">🔔 <strong>2 virais novos</strong> no nicho imobiliário nas últimas 3h</div>
   </div>
-
   <div class="sb-footer">
     <div class="sb-foot-text" id="sidebarTime">Atualizado: agora</div>
     <div class="sb-foot-text">Próx. update: 08:00</div>
   </div>
 </aside>
-
-<!-- MAIN -->
 <main class="main">
-
   <div class="main-header">
     <div class="mh-left">
       <h1 id="mainTitle">🏠 Imóveis — Tendências Virais</h1>
       <p id="mainSub">TikTok + Instagram Reels · Últimas 24h · <span style="color:var(--green)">● Ao vivo</span></p>
     </div>
     <div class="mh-right">
-      <button class="btn" onclick="refresh()"><span id="refreshIcon">↺</span> Atualizar</button>
-      <button class="btn gold" onclick="openLink('https://www.tiktok.com/search?q=imoveis+tendencias')">🔔 Ver TikTok ao vivo</button>
+      <button class="btn" onclick="refresh()"><span id="ri">↺</span> Atualizar</button>
+      <button class="btn gold" onclick="openLink('https://www.tiktok.com/search?q=imoveis+tendencias&type=video')">🔔 Ver TikTok ao vivo</button>
     </div>
   </div>
-
   <div class="alert-bar" id="alertBar">
     <span style="font-size:16px">⚡</span>
-    <span class="alert-bar-text" id="alertText">
-      <strong>Novo viral detectado:</strong> Formato "quanto custa comprar um apê em [cidade]" explodiu +280% no TikTok nas últimas 3h — janela de oportunidade aberta agora
-    </span>
+    <span class="alert-bar-text" id="alertText"><strong>Novo viral detectado:</strong> Formato "quanto custa comprar um apê em [cidade]" +280% no TikTok nas últimas 3h</span>
     <span class="alert-close" onclick="document.getElementById('alertBar').style.display='none'">✕</span>
   </div>
-
   <div class="section-header">
     <span class="section-title">📡 Oportunidade do Momento</span>
-    <span class="panel-link" onclick="openLink('https://trends.google.com.br/trends/explore?q=imoveis&geo=BR')">ver no Google Trends →</span>
+    <span class="panel-link" onclick="openLink('https://trends.google.com.br/trends/explore?q=imoveis&geo=BR')">Google Trends →</span>
   </div>
   <div class="opp-banner" id="oppBanner"></div>
-
   <div class="metrics-row" id="metricsRow"></div>
-
   <div class="two-col">
     <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title">🎵 Top Sons Virais</span>
-        <span class="panel-link" onclick="openLink('https://www.tiktok.com/music/trending')">trending no TikTok →</span>
-      </div>
+      <div class="panel-header"><span class="panel-title">🎵 Top Sons Virais</span><span class="panel-link" onclick="openLink('https://www.tiktok.com/music/trending')">trending TikTok →</span></div>
       <div id="soundsList"></div>
     </div>
     <div class="panel">
-      <div class="panel-header">
-        <span class="panel-title"># Top Hashtags</span>
-        <span class="panel-link" onclick="openLink('https://www.instagram.com/explore/tags/imoveisbrasil/')">explorar no Reels →</span>
-      </div>
+      <div class="panel-header"><span class="panel-title"># Top Hashtags</span><span class="panel-link" onclick="openLink('https://www.instagram.com/explore/tags/imoveisbrasil/')">explorar Reels →</span></div>
       <div id="hashtagsList"></div>
     </div>
   </div>
-
   <div class="section-header">
     <span class="section-title">📱 Vídeos em Alta — Últimas 24h</span>
-    <span class="panel-link" onclick="openLink('https://www.tiktok.com/search?q=imoveis+brasil')">buscar no TikTok →</span>
+    <span class="panel-link" onclick="openLink('https://www.tiktok.com/search?q=imoveis+brasil&type=video')">buscar TikTok →</span>
   </div>
   <div class="video-grid" id="videoGrid"></div>
-
+  <div class="section-header">
+    <span class="section-title">⭐ Melhores Criadores do Nicho</span>
+    <span class="panel-link" onclick="openLink('https://www.tiktok.com/search?q=corretor+imoveis&type=user')">buscar criadores →</span>
+  </div>
+  <div class="creators-grid" id="creatorsGrid"></div>
   <div class="section-header">
     <span class="section-title">💡 Ideias de Conteúdo — Adapte Agora</span>
-    <span class="panel-link" onclick="openLink('https://www.tiktok.com/search?q=corretor+de+imoveis')">inspiração no TikTok →</span>
+    <span class="panel-link" onclick="openLink('https://www.tiktok.com/search?q=corretor+de+imoveis&type=video')">inspiração TikTok →</span>
   </div>
   <div class="ideas-list" id="ideaList"></div>
-
-  <div class="dash-footer">
-    Viral Imóveis Dashboard · Clique em qualquer item para buscar no TikTok ou Instagram · Atualização diária
-  </div>
+  <div class="dash-footer">Viral Imóveis Dashboard · Todos os botões abrem buscas reais nas plataformas · Atualização diária</div>
 </main>
 </div>
-
 <script>
-function openLink(url){ window.open(url,'_blank') }
-
-function copyText(text, btn){
+function openLink(u){window.open(u,'_blank')}
+function tiktokSearch(q){openLink('https://www.tiktok.com/search?q='+encodeURIComponent(q)+'&type=video')}
+function tiktokUser(u){openLink('https://www.tiktok.com/@'+u)}
+function igTag(t){openLink('https://www.instagram.com/explore/tags/'+t+'/')}
+function igUser(u){openLink('https://www.instagram.com/'+u+'/')}
+function ytSearch(q){openLink('https://www.youtube.com/results?search_query='+encodeURIComponent(q))}
+function copyText(text,btn){
   navigator.clipboard.writeText(text).then(()=>{
-    const t = document.getElementById('toast');
-    t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'), 2000);
-    const orig = btn.textContent;
-    btn.textContent = '✓ copiado';
-    setTimeout(()=>btn.textContent = orig, 2000);
+    const t=document.getElementById('toast');t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2000);
+    const o=btn.textContent;btn.textContent='✓ copiado';
+    setTimeout(()=>btn.textContent=o,2000);
   });
 }
-
-function tiktokSearch(q){ openLink('https://www.tiktok.com/search?q='+encodeURIComponent(q)) }
-function igSearch(q){ openLink('https://www.instagram.com/explore/tags/'+encodeURIComponent(q.replace(/[#\s]/g,''))+'/') }
-function ytSearch(q){ openLink('https://www.youtube.com/results?search_query='+encodeURIComponent(q)) }
-
-const SUBS = {
-  geral:{
-    label:'Imóveis BR — Geral', icon:'🏠',
-    alert:'Formato "quanto custa comprar um apê em [cidade]" +280% no TikTok — janela aberta agora',
-    tiktokQ:'imoveis brasil', igQ:'imoveisbrasil',
-    opp:[
-      {num:'#1',label:'Formato do momento',desc:'Tour relâmpago 30s com preço no hook. Alcance médio 8x maior que posts estáticos.'},
-      {num:'+340%',label:'Alta nas buscas',desc:'"Financiamento imóvel 2025" em disparada. Conteúdo sobre FGTS e Caixa estão viralizando.'},
-      {num:'18–35',label:'Faixa etária dominante',desc:'Jovens buscando o 1º imóvel lideram o engajamento. Tom acessível converte mais.'}
-    ],
-    metrics:[
-      {label:'Vídeos virais hoje',val:'1.847',sub:'+22% vs ontem',up:true},
-      {label:'Visualizações 24h',val:'73M',sub:'TikTok + Reels',up:true},
-      {label:'Som em alta',val:'Tá Tranquilo',sub:'34k usos hoje'},
-      {label:'Engagement médio',val:'9,8%',sub:'acima da média',up:true}
-    ],
-    sounds:[
-      {name:'Tá Tranquilo — Tropkillaz',sub:'34k vídeos hoje',hot:true,q:'tá tranquilo tropkillaz'},
-      {name:'Savage Love — Jawsh 685',sub:'28k vídeos hoje',hot:true,q:'savage love jawsh 685'},
-      {name:'É o Amor — Zezé remix',sub:'21k vídeos hoje',q:'é o amor zezé'},
-      {name:'Ai Se Eu Te Pego — Michel T.',sub:'17k vídeos hoje',q:'ai se eu te pego'},
-      {name:'Solteiro Forçado — remix',sub:'12k vídeos hoje',q:'solteiro forçado remix'}
-    ],
-    hashtags:[
-      {name:'#ImóveisBrasil',sub:'4,2M posts',hot:true,ig:'ImoveisBrasil',tik:'imoveis brasil'},
-      {name:'#ComprarCasa2025',sub:'2,9M posts',hot:true,ig:'ComprarCasa2025',tik:'comprar casa 2025'},
-      {name:'#PrimeiroImóvel',sub:'1,8M posts',ig:'PrimeiroImovel',tik:'primeiro imovel'},
-      {name:'#CorretorDeImóveis',sub:'1,4M posts',ig:'CorretorDeImoveis',tik:'corretor de imoveis'},
-      {name:'#MercadoImobiliário',sub:'980k posts',ig:'MercadoImobiliario',tik:'mercado imobiliario'}
-    ],
-    videos:[
-      {emoji:'🏠',plat:'TikTok',desc:'Quanto custa 1 apê em SP?',type:'Tour preço',q:'quanto custa ape sao paulo'},
-      {emoji:'🔑',plat:'Reels',desc:'Erros de quem compra o 1º imóvel',type:'Educativo',q:'erros comprar primeiro imovel'},
-      {emoji:'💰',plat:'TikTok',desc:'Financiei com FGTS assim',type:'Depoimento',q:'financiamento FGTS imovel'},
-      {emoji:'🏢',plat:'Reels',desc:'Tour apê 45m² reformado',type:'Tour',q:'tour apartamento reformado'},
-      {emoji:'📊',plat:'TikTok',desc:'Tendências do mercado 2025',type:'Análise',q:'mercado imobiliario 2025'},
-      {emoji:'🛋️',plat:'Reels',desc:'Apê pequeno, decoração incrível',type:'Lifestyle',q:'decoracao apartamento pequeno'}
-    ],
-    ideas:[
-      {
-        emoji:'🏠',title:'"Quanto custa um apê de X m² em [sua cidade]?"',
-        hook:'Você sabe quanto custa morar em [bairro]? A resposta vai te surpreender',
-        desc:'Formato revelação de preço é o que mais viraliza no nicho. Mostre opções reais, use som viral de fundo. Primeiros 2s: número grande na tela.',
-        tags:['gold:#ImóveisBrasil','#ComprarCasa2025','grn:Alcance máximo','blu:Reels 30s'],
-        tik:'quanto custa apartamento brasil',ig:'imoveisbrasil',yt:'apartamento preço brasil 2025'
-      },
-      {
-        emoji:'🔑',title:'"5 erros de quem compra o primeiro imóvel"',
-        hook:'Cometi 3 desses erros e quase perdi R$40 mil — salva esse vídeo',
-        desc:'Formato lista educativa com tom pessoal. Gera saves massivos pois serve como guia. CTA: "Salva esse vídeo antes de comprar".',
-        tags:['gold:Saves altíssimos','#PrimeiroImóvel','grn:Lead qualificado','blu:Educativo'],
-        tik:'erros primeiro imovel',ig:'PrimeiroImovel',yt:'erros comprar primeiro imovel'
-      },
-      {
-        emoji:'💰',title:'Como usei o FGTS para comprar meu imóvel',
-        hook:'Tinha R$28k parado no FGTS e não sabia que podia usar assim',
-        desc:'Depoimento sobre uso do FGTS. Abordagem financeira prática gera engajamento enorme com jovens de 25–35 anos querendo o 1º imóvel.',
-        tags:['gold:Viral garantido','blu:Depoimento','#PrimeiroImóvel','grn:Compartilhável'],
-        tik:'como usar FGTS comprar imovel',ig:'FGTS2025',yt:'fgts comprar imovel 2025'
-      },
-      {
-        emoji:'🏢',title:'Tour relâmpago 30s — imóvel real com preço',
-        hook:'[Valor] m² em [bairro] — vem ver o que você compra por esse preço',
-        desc:'Câmera na mão, ritmo rápido, preço aparece no primeiro segundo. Sem edição elaborada — autenticidade converte. Termine com CTA direto.',
-        tags:['gold:Alta conversão','blu:Tour','grn:CTA direto','#ImóveisBrasil'],
-        tik:'tour imovel real brasil',ig:'TourDeImovel',yt:'tour apartamento brasil'
-      }
-    ]
+const I={
+  apt:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80',
+  house:'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&q=80',
+  luxury:'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=400&q=80',
+  key:'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=400&q=80',
+  money:'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=400&q=80',
+  invest:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&q=80',
+  rent:'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=400&q=80',
+  agent:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80',
+  tour:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80',
+  fgts:'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&q=80',
+  decor:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80',
+  airbnb:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80',
+  chart:'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&q=80',
+  city:'https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=400&q=80',
+  m1:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=80&q=80',
+  m2:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=80&q=80',
+  m3:'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=80&q=80',
+};
+const CREATORS={
+  geral:[
+    {name:'Paulo Cordeiro',handle:'paulocordeiroimoveis',tik:'paulocordeiroimoveis',ig:'paulocordeiroimoveis',followers:'2,1M',posts:'890',desc:'Maior canal de imóveis do Brasil. Tours, dicas de compra e financiamento.',cover:I.luxury,avatar:I.agent},
+    {name:'Thiago Nigro',handle:'thiagonigro',tik:'thiagonigro',ig:'thiagonigro',followers:'4,8M',posts:'1,2k',desc:'Finanças + imóveis. Referência em investimento imobiliário para jovens.',cover:I.invest,avatar:I.money},
+    {name:'Canal do Corretor',handle:'canaldocorretor',tik:'canaldocorretor',ig:'canaldocorretor',followers:'980k',posts:'620',desc:'Dicas práticas para comprar, vender ou alugar imóveis no Brasil.',cover:I.house,avatar:I.key},
+    {name:'Mapa do Imóvel',handle:'mapadoimovel',tik:'mapadoimovel',ig:'mapadoimovel',followers:'750k',posts:'480',desc:'Análise de mercado, tendências e oportunidades no setor imobiliário.',cover:I.apt,avatar:I.chart},
+    {name:'Fernanda Corretor',handle:'fernandacorretor',tik:'fernandacorretor',ig:'fernandacorretor',followers:'620k',posts:'410',desc:'Especialista em 1º imóvel. Conteúdo acessível e direto.',cover:I.tour,avatar:I.agent},
+    {name:'Investidor Imóveis',handle:'investidorimoveis',tik:'investidorimoveis',ig:'investidorimoveis',followers:'540k',posts:'370',desc:'Renda passiva com imóveis, FIIs e estratégias de diversificação.',cover:I.invest,avatar:I.chart},
+  ],
+  comprar:[
+    {name:'Paulo Cordeiro',handle:'paulocordeiroimoveis',tik:'paulocordeiroimoveis',ig:'paulocordeiroimoveis',followers:'2,1M',posts:'890',desc:'Especialista em financiamento, FGTS e primeiro imóvel.',cover:I.key,avatar:I.agent},
+    {name:'Caixa em Dia',handle:'caixaemdia',tik:'caixaemdia',ig:'caixaemdia',followers:'890k',posts:'540',desc:'Tudo sobre financiamento Caixa, FGTS e Minha Casa Minha Vida.',cover:I.fgts,avatar:I.money},
+    {name:'Primeiro Imóvel BR',handle:'primeiroimovelbr',tik:'primeiroimovelbr',ig:'primeiroimovelbr',followers:'670k',posts:'390',desc:'Guia completo para quem vai comprar o primeiro imóvel.',cover:I.house,avatar:I.key},
+    {name:'Finança Imóvel',handle:'financaimovel',tik:'financaimovel',ig:'financaimovel',followers:'520k',posts:'290',desc:'SAC, Price, amortização e tudo sobre crédito imobiliário.',cover:I.invest,avatar:I.chart},
+  ],
+  investimento:[
+    {name:'Thiago Nigro',handle:'thiagonigro',tik:'thiagonigro',ig:'thiagonigro',followers:'4,8M',posts:'1,2k',desc:'Referência em investimento imobiliário. FIIs, renda passiva e estratégia.',cover:I.invest,avatar:I.money},
+    {name:'FIIs Brasil',handle:'fiisbrasil',tik:'fiisbrasil',ig:'fiisbrasil',followers:'1,3M',posts:'720',desc:'Análise de fundos imobiliários, dividend yield e carteiras.',cover:I.chart,avatar:I.invest},
+    {name:'Renda Real',handle:'rendarealinvest',tik:'rendarealinvest',ig:'rendarealinvest',followers:'820k',posts:'480',desc:'Transparência total: mostra renda passiva real de imóveis.',cover:I.money,avatar:I.chart},
+    {name:'Investidor Imóveis',handle:'investidorimoveis',tik:'investidorimoveis',ig:'investidorimoveis',followers:'540k',posts:'370',desc:'Yield on cost, cap rate e estratégias de diversificação.',cover:I.apt,avatar:I.invest},
+  ],
+  aluguel:[
+    {name:'Airbnb BR Dicas',handle:'airbnbbrdicas',tik:'airbnbbrdicas',ig:'airbnbbrdicas',followers:'980k',posts:'560',desc:'Tudo sobre aluguel por temporada, Airbnb e gestão de imóveis.',cover:I.airbnb,avatar:I.key},
+    {name:'Renda Aluguel',handle:'rendaaluguel',tik:'rendaaluguel',ig:'rendaaluguel',followers:'720k',posts:'410',desc:'Comparativos Airbnb vs aluguel fixo com dados reais mensais.',cover:I.rent,avatar:I.money},
+    {name:'Gestão Imóvel',handle:'gestaoimovel',tik:'gestaoimovel',ig:'gestaoimovel',followers:'430k',posts:'280',desc:'Como gerenciar imóveis à distância com ferramentas digitais.',cover:I.apt,avatar:I.agent},
+    {name:'Decoração Imóvel',handle:'decoracaoimovel',tik:'decoracaoimovel',ig:'decoracaoimovel',followers:'380k',posts:'320',desc:'Decoração estratégica para maximizar renda no Airbnb.',cover:I.decor,avatar:I.tour},
+  ],
+  corretor:[
+    {name:'Paulo Cordeiro',handle:'paulocordeiroimoveis',tik:'paulocordeiroimoveis',ig:'paulocordeiroimoveis',followers:'2,1M',posts:'890',desc:'Maior corretor do Brasil no digital. Tours, técnicas de venda e bastidores.',cover:I.luxury,avatar:I.agent},
+    {name:'Canal do Corretor',handle:'canaldocorretor',tik:'canaldocorretor',ig:'canaldocorretor',followers:'980k',posts:'620',desc:'Técnicas de venda, geração de leads e marketing para corretores.',cover:I.tour,avatar:I.key},
+    {name:'Corretor Digital BR',handle:'corretordigitalbr',tik:'corretordigitalbr',ig:'corretordigitalbr',followers:'650k',posts:'430',desc:'Como usar TikTok e Reels para gerar leads e fechar vendas.',cover:I.house,avatar:I.agent},
+    {name:'Luxo Imóveis SP',handle:'luxoimoveissp',tik:'luxoimoveissp',ig:'luxoimoveissp',followers:'480k',posts:'310',desc:'Tours de imóveis de luxo em SP. Referência em conteúdo premium.',cover:I.luxury,avatar:I.tour},
+  ]
+};
+const SUBS={
+  geral:{label:'Imóveis BR — Geral',icon:'🏠',alert:'Formato "quanto custa comprar um apê em [cidade]" +280% no TikTok — janela aberta agora',
+    opp:[{num:'#1',label:'Formato do momento',desc:'Tour relâmpago 30s com preço no hook. Alcance médio 8x maior que posts estáticos.'},{num:'+340%',label:'Alta nas buscas',desc:'"Financiamento imóvel 2025" em disparada. Conteúdo sobre FGTS e Caixa viralizando.'},{num:'18–35',label:'Faixa etária dominante',desc:'Jovens buscando o 1º imóvel lideram o engajamento. Tom acessível converte mais.'}],
+    metrics:[{label:'Vídeos virais hoje',val:'1.847',sub:'+22% vs ontem',up:true},{label:'Visualizações 24h',val:'73M',sub:'TikTok + Reels',up:true},{label:'Som em alta',val:'Tá Tranquilo',sub:'34k usos hoje'},{label:'Engagement médio',val:'9,8%',sub:'acima da média',up:true}],
+    sounds:[{img:I.m1,name:'Tá Tranquilo — Tropkillaz',sub:'34k vídeos hoje',hot:true,q:'tá tranquilo tropkillaz imoveis',yt:'tá tranquilo tropkillaz'},{img:I.m2,name:'Savage Love — Jawsh 685',sub:'28k vídeos hoje',hot:true,q:'savage love jawsh 685',yt:'savage love jawsh 685'},{img:I.m3,name:'É o Amor — Zezé remix',sub:'21k vídeos hoje',q:'é o amor zezé imoveis',yt:'é o amor zezé di murro'},{img:I.m1,name:'Ai Se Eu Te Pego — Michel T.',sub:'17k vídeos hoje',q:'ai se eu te pego imoveis',yt:'ai se eu te pego michel teló'},{img:I.m2,name:'Solteiro Forçado — remix',sub:'12k vídeos hoje',q:'solteiro forçado remix',yt:'solteiro forçado'}],
+    hashtags:[{img:I.apt,name:'#ImóveisBrasil',sub:'4,2M posts',hot:true,ig:'ImoveisBrasil',tik:'imoveis brasil'},{img:I.house,name:'#ComprarCasa2025',sub:'2,9M posts',hot:true,ig:'ComprarCasa2025',tik:'comprar casa 2025'},{img:I.key,name:'#PrimeiroImóvel',sub:'1,8M posts',ig:'PrimeiroImovel',tik:'primeiro imovel'},{img:I.agent,name:'#CorretorDeImóveis',sub:'1,4M posts',ig:'CorretorDeImoveis',tik:'corretor de imoveis'},{img:I.city,name:'#MercadoImobiliário',sub:'980k posts',ig:'MercadoImobiliario',tik:'mercado imobiliario'}],
+    videos:[{img:I.apt,plat:'TikTok',desc:'Quanto custa 1 apê em SP?',type:'Tour preço',q:'quanto custa apartamento sao paulo',yt:'quanto custa apartamento são paulo 2025'},{img:I.key,plat:'Reels',desc:'Erros de quem compra o 1º imóvel',type:'Educativo',q:'erros comprar primeiro imovel',yt:'erros comprar primeiro imóvel'},{img:I.fgts,plat:'TikTok',desc:'Financiei com FGTS assim',type:'Depoimento',q:'financiamento FGTS imovel como usar',yt:'como usar fgts comprar imóvel 2025'},{img:I.tour,plat:'Reels',desc:'Tour apê 45m² reformado',type:'Tour',q:'tour apartamento reformado brasil',yt:'tour apartamento reformado'},{img:I.chart,plat:'TikTok',desc:'Tendências do mercado 2025',type:'Análise',q:'mercado imobiliario 2025 tendencias',yt:'mercado imobiliário 2025'},{img:I.decor,plat:'Reels',desc:'Apê pequeno, decoração incrível',type:'Lifestyle',q:'decoracao apartamento pequeno brasil',yt:'decoração apartamento pequeno'}],
+    ideas:[{img:I.apt,emoji:'🏠',title:'"Quanto custa um apê de X m² em [sua cidade]?"',hook:'Você sabe quanto custa morar em [bairro]? A resposta vai te surpreender',desc:'Formato revelação de preço é o que mais viraliza no nicho. Mostre opções reais, use som viral de fundo. Primeiros 2s: número grande na tela.',tags:['gold:#ImóveisBrasil','#ComprarCasa2025','grn:Alcance máximo','blu:Reels 30s'],tik:'quanto custa apartamento brasil',ig:'ImoveisBrasil',yt:'quanto custa apartamento brasil 2025'},{img:I.key,emoji:'🔑',title:'"5 erros de quem compra o primeiro imóvel"',hook:'Cometi 3 desses erros e quase perdi R$40 mil — salva esse vídeo',desc:'Formato lista educativa com tom pessoal. Gera saves massivos pois serve como guia. CTA: "Salva esse vídeo antes de comprar".',tags:['gold:Saves altíssimos','#PrimeiroImóvel','grn:Lead qualificado','blu:Educativo'],tik:'erros primeiro imovel',ig:'PrimeiroImovel',yt:'erros comprar primeiro imóvel'},{img:I.fgts,emoji:'💰',title:'Como usei o FGTS para comprar meu imóvel',hook:'Tinha R$28k parado no FGTS e não sabia que podia usar assim',desc:'Depoimento sobre uso do FGTS. Abordagem financeira prática gera engajamento enorme com jovens de 25–35 anos querendo o 1º imóvel.',tags:['gold:Viral garantido','blu:Depoimento','#PrimeiroImóvel','grn:Compartilhável'],tik:'como usar FGTS comprar imovel',ig:'FGTS2025',yt:'fgts comprar imóvel 2025'},{img:I.tour,emoji:'🏢',title:'Tour relâmpago 30s — imóvel real com preço',hook:'[Valor] m² em [bairro] — vem ver o que você compra por esse preço',desc:'Câmera na mão, ritmo rápido, preço aparece no primeiro segundo. Sem edição elaborada — autenticidade converte. Termine com CTA direto.',tags:['gold:Alta conversão','blu:Tour','grn:CTA direto','#ImóveisBrasil'],tik:'tour imovel real brasil',ig:'TourDeImovel',yt:'tour apartamento brasil preço'}]
   },
-  comprar:{
-    label:'Comprar Imóvel', icon:'🔑',
-    alert:'Buscas por "simulação de financiamento 2025" +410% esta semana — oportunidade educativa agora',
-    tiktokQ:'financiamento imovel 2025', igQ:'FinanciamentoImovel',
-    opp:[
-      {num:'+410%',label:'Busca em alta',desc:'"Como financiar imóvel" e "simulação Caixa 2025" triplicaram — conteúdo educativo em alta.'},
-      {num:'72%',label:'Jovens 1º imóvel',desc:'Maioria dos virais atinge 25–34 anos buscando o primeiro imóvel. Tom amigável e prático converte.'},
-      {num:'R$350k',label:'Ticket em destaque',desc:'Imóveis R$280k–R$450k dominam os vídeos virais. Faixa do MCMV e FGTS com maior interesse.'}
-    ],
-    metrics:[
-      {label:'Vídeos virais hoje',val:'892',sub:'+34% vs ontem',up:true},
-      {label:'Visualizações 24h',val:'41M',sub:'foco em educativo',up:true},
-      {label:'Formato campeão',val:'Tutorial FGTS',sub:'62k saves médios'},
-      {label:'Engagement médio',val:'11,3%',sub:'nicho mais engajado',up:true}
-    ],
-    sounds:[
-      {name:'Vida Boa — Dilsinho',sub:'22k vídeos hoje',hot:true,q:'vida boa dilsinho'},
-      {name:'Dono do Mundo — WC no Beat',sub:'18k vídeos hoje',hot:true,q:'dono do mundo wc no beat'},
-      {name:'Sonho Meu — Marisa Monte remix',sub:'14k vídeos hoje',q:'sonho meu marisa monte'},
-      {name:'A Vida é um Baile — O Rappa',sub:'10k vídeos hoje',q:'a vida é um baile o rappa'},
-      {name:'Quer Casar — MC Leozinho',sub:'8k vídeos hoje',q:'quer casar mc leozinho'}
-    ],
-    hashtags:[
-      {name:'#FinanciamentoImóvel',sub:'3,1M posts',hot:true,ig:'FinanciamentoImovel',tik:'financiamento imovel'},
-      {name:'#FGTS2025',sub:'2,4M posts',hot:true,ig:'FGTS2025',tik:'FGTS 2025'},
-      {name:'#PrimeiroImóvel',sub:'1,8M posts',ig:'PrimeiroImovel',tik:'primeiro imovel'},
-      {name:'#CaixaEconômica',sub:'1,2M posts',ig:'CaixaEconomica',tik:'caixa economica imovel'},
-      {name:'#MinhaCasaMinhaVida',sub:'890k posts',ig:'MinhaCasaMinhaVida',tik:'minha casa minha vida'}
-    ],
-    videos:[
-      {emoji:'💳',plat:'TikTok',desc:'Simulei meu financiamento ao vivo',type:'Tutorial',q:'simulação financiamento imovel ao vivo'},
-      {emoji:'🏦',plat:'Reels',desc:'FGTS: o que ninguém te conta',type:'Educativo',q:'FGTS imovel segredos'},
-      {emoji:'🔑',plat:'TikTok',desc:'Comprei sozinha aos 28 anos',type:'Depoimento',q:'comprei meu imovel jovem'},
-      {emoji:'📋',plat:'Reels',desc:'Documentos para financiar',type:'Checklist',q:'documentos financiamento imovel'},
-      {emoji:'💰',plat:'TikTok',desc:'Renda mínima para financiar R$300k',type:'Educativo',q:'renda minima financiar imovel'},
-      {emoji:'🧮',plat:'Reels',desc:'SAC vs Price: qual escolher?',type:'Comparativo',q:'SAC vs Price financiamento'}
-    ],
-    ideas:[
-      {
-        emoji:'💳',title:'Simulação de financiamento ao vivo — valores reais',
-        hook:'Entrei agora no site da Caixa e simulei — olha o resultado que apareceu',
-        desc:'Grave a tela simulando financiamento de imóvel real. Mostre parcela, prazo e renda necessária. Formato ao vivo/autêntico gera altíssima credibilidade.',
-        tags:['gold:Saves altíssimos','#FinanciamentoImóvel','grn:Lead quente','blu:Tutorial'],
-        tik:'simulacao financiamento imovel 2025',ig:'FinanciamentoImovel',yt:'simulação financiamento imóvel caixa 2025'
-      },
-      {
-        emoji:'🏦',title:'"O que ninguém te conta sobre o FGTS"',
-        hook:'Você tem dinheiro parado no FGTS e não sabe que pode usar ASSIM',
-        desc:'Explique 3 formas de usar o FGTS que poucos conhecem. Alta busca orgânica pelo tema em 2025. CTA para avaliação gratuita.',
-        tags:['gold:#FGTS2025','grn:Orgânico alto','#PrimeiroImóvel','blu:Educativo'],
-        tik:'como usar FGTS imovel',ig:'FGTS2025',yt:'fgts imovel 2025 como usar'
-      },
-      {
-        emoji:'📋',title:'Checklist: documentos para financiar imóvel',
-        hook:'Salva isso — você vai precisar na hora H e ninguém te avisou',
-        desc:'Vídeo rápido mostrando os documentos essenciais. Funciona como guia de bolso. CTA: envio do checklist completo via direct.',
-        tags:['gold:CTA direto','#FinanciamentoImóvel','grn:Saves','blu:Checklist'],
-        tik:'documentos para financiar imovel',ig:'FinanciamentoImovel',yt:'documentos financiamento imóvel lista'
-      },
-      {
-        emoji:'🧮',title:'SAC vs Price: qual sistema de amortização usar?',
-        hook:'Escolhi o sistema errado e paguei R$18k a mais — não faz isso',
-        desc:'Comparativo direto e visual dos dois sistemas. Conteúdo técnico simples vira autoridade e gera muitos comentários de dúvidas.',
-        tags:['Comparativo','blu:Autoridade','#CaixaEconômica','grn:Comentários'],
-        tik:'SAC vs Price amortizacao',ig:'FinanciamentoImovel',yt:'SAC vs Price financiamento diferença'
-      }
-    ]
+  comprar:{label:'Comprar Imóvel',icon:'🔑',alert:'Buscas por "simulação de financiamento 2025" +410% esta semana — oportunidade educativa agora',
+    opp:[{num:'+410%',label:'Busca em alta',desc:'"Como financiar imóvel" e "simulação Caixa 2025" triplicaram — conteúdo educativo em alta.'},{num:'72%',label:'Jovens 1º imóvel',desc:'Maioria dos virais atinge 25–34 anos buscando o primeiro imóvel. Tom amigável converte.'},{num:'R$350k',label:'Ticket em destaque',desc:'Imóveis R$280k–R$450k dominam os vídeos virais. Faixa do MCMV e FGTS com maior interesse.'}],
+    metrics:[{label:'Vídeos virais hoje',val:'892',sub:'+34% vs ontem',up:true},{label:'Visualizações 24h',val:'41M',sub:'foco em educativo',up:true},{label:'Formato campeão',val:'Tutorial FGTS',sub:'62k saves médios'},{label:'Engagement médio',val:'11,3%',sub:'nicho mais engajado',up:true}],
+    sounds:[{img:I.m1,name:'Vida Boa — Dilsinho',sub:'22k vídeos hoje',hot:true,q:'vida boa dilsinho imovel',yt:'vida boa dilsinho'},{img:I.m2,name:'Dono do Mundo — WC no Beat',sub:'18k vídeos hoje',hot:true,q:'dono do mundo wc no beat',yt:'dono do mundo wc no beat'},{img:I.m3,name:'Sonho Meu — Marisa Monte',sub:'14k vídeos hoje',q:'sonho meu marisa monte imovel',yt:'sonho meu marisa monte'},{img:I.m1,name:'A Vida é um Baile — O Rappa',sub:'10k vídeos hoje',q:'a vida é um baile o rappa',yt:'a vida é um baile o rappa'},{img:I.m2,name:'Quer Casar — MC Leozinho',sub:'8k vídeos hoje',q:'quer casar mc leozinho',yt:'quer casar mc leozinho'}],
+    hashtags:[{img:I.fgts,name:'#FinanciamentoImóvel',sub:'3,1M posts',hot:true,ig:'FinanciamentoImovel',tik:'financiamento imovel'},{img:I.money,name:'#FGTS2025',sub:'2,4M posts',hot:true,ig:'FGTS2025',tik:'FGTS 2025'},{img:I.key,name:'#PrimeiroImóvel',sub:'1,8M posts',ig:'PrimeiroImovel',tik:'primeiro imovel'},{img:I.house,name:'#CaixaEconômica',sub:'1,2M posts',ig:'CaixaEconomica',tik:'caixa economica imovel'},{img:I.apt,name:'#MinhaCasaMinhaVida',sub:'890k posts',ig:'MinhaCasaMinhaVida',tik:'minha casa minha vida'}],
+    videos:[{img:I.fgts,plat:'TikTok',desc:'Simulei meu financiamento ao vivo',type:'Tutorial',q:'simulacao financiamento imovel ao vivo',yt:'simulação financiamento imóvel caixa 2025'},{img:I.money,plat:'Reels',desc:'FGTS: o que ninguém te conta',type:'Educativo',q:'FGTS imovel segredos dicas',yt:'fgts imóvel o que ninguém te conta'},{img:I.key,plat:'TikTok',desc:'Comprei sozinha aos 28 anos',type:'Depoimento',q:'comprei meu imovel jovem historia',yt:'comprei meu primeiro imóvel jovem'},{img:I.house,plat:'Reels',desc:'Documentos para financiar',type:'Checklist',q:'documentos financiamento imovel lista',yt:'documentos para financiar imóvel lista completa'},{img:I.invest,plat:'TikTok',desc:'Renda mínima para financiar R$300k',type:'Educativo',q:'renda minima financiar imovel 300k',yt:'renda mínima para financiar imóvel'},{img:I.chart,plat:'Reels',desc:'SAC vs Price: qual escolher?',type:'Comparativo',q:'SAC vs Price financiamento diferenca',yt:'SAC vs Price financiamento qual escolher'}],
+    ideas:[{img:I.fgts,emoji:'💳',title:'Simulação de financiamento ao vivo — valores reais',hook:'Entrei agora no site da Caixa e simulei — olha o resultado que apareceu',desc:'Grave a tela simulando financiamento de imóvel real. Mostre parcela, prazo e renda necessária. Formato ao vivo gera altíssima credibilidade.',tags:['gold:Saves altíssimos','#FinanciamentoImóvel','grn:Lead quente','blu:Tutorial'],tik:'simulacao financiamento imovel 2025',ig:'FinanciamentoImovel',yt:'simulação financiamento imóvel caixa 2025'},{img:I.money,emoji:'🏦',title:'"O que ninguém te conta sobre o FGTS"',hook:'Você tem dinheiro parado no FGTS e não sabe que pode usar ASSIM',desc:'Explique 3 formas de usar o FGTS que poucos conhecem. Alta busca orgânica pelo tema em 2025. CTA para avaliação gratuita.',tags:['gold:#FGTS2025','grn:Orgânico alto','#PrimeiroImóvel','blu:Educativo'],tik:'como usar FGTS imovel',ig:'FGTS2025',yt:'fgts imóvel 2025 como usar'},{img:I.key,emoji:'📋',title:'Checklist: documentos para financiar imóvel',hook:'Salva isso — você vai precisar na hora H e ninguém te avisou',desc:'Vídeo rápido mostrando os documentos essenciais. Funciona como guia de bolso. CTA: envio do checklist via direct.',tags:['gold:CTA direto','#FinanciamentoImóvel','grn:Saves','blu:Checklist'],tik:'documentos para financiar imovel',ig:'FinanciamentoImovel',yt:'documentos financiamento imóvel lista'},{img:I.chart,emoji:'🧮',title:'SAC vs Price: qual sistema de amortização usar?',hook:'Escolhi o sistema errado e paguei R$18k a mais — não faz isso',desc:'Comparativo direto e visual dos dois sistemas. Conteúdo técnico simples vira autoridade e gera comentários de dúvidas.',tags:['Comparativo','blu:Autoridade','#CaixaEconômica','grn:Comentários'],tik:'SAC vs Price amortizacao',ig:'FinanciamentoImovel',yt:'SAC vs Price financiamento diferença'}]
   },
-  investimento:{
-    label:'Investimento Imobiliário', icon:'📊',
-    alert:'Conteúdo sobre "renda passiva com imóveis" +390% esta semana — nicho explodindo no TikTok',
-    tiktokQ:'investimento imovel renda passiva', igQ:'InvestimentoImobiliario',
-    opp:[
-      {num:'+390%',label:'Crescimento semanal',desc:'"Renda passiva imóveis" e "FII vs imóvel físico" são os temas mais buscados no TikTok imobiliário.'},
-      {num:'11,8%',label:'Engagement record',desc:'Sub-nicho de investimento tem o maior engagement médio — audiência qualificada com poder de compra.'},
-      {num:'FII',label:'Tema destaque',desc:'FIIs de papel vs tijolo, yield on cost e vacância física dominam os comentários.'}
-    ],
-    metrics:[
-      {label:'Vídeos virais hoje',val:'644',sub:'+39% vs ontem',up:true},
-      {label:'Visualizações 24h',val:'38M',sub:'audiência qualificada',up:true},
-      {label:'Tema em alta',val:'FII vs Imóvel',sub:'51k saves médios'},
-      {label:'Engagement médio',val:'11,8%',sub:'recorde do nicho',up:true}
-    ],
-    sounds:[
-      {name:'Money — Pink Floyd edit',sub:'19k vídeos hoje',hot:true,q:'money pink floyd'},
-      {name:'Rich Girl — Hall & Oates remix',sub:'15k vídeos hoje',hot:true,q:'rich girl hall oates'},
-      {name:'7 Rings — Ariana Grande',sub:'13k vídeos hoje',q:'7 rings ariana grande'},
-      {name:'Started From The Bottom — Drake',sub:'9k vídeos hoje',q:'started from the bottom drake'},
-      {name:'On Top of the World — Imagine D.',sub:'7k vídeos hoje',q:'on top of the world imagine dragons'}
-    ],
-    hashtags:[
-      {name:'#InvestimentoImobiliário',sub:'3,8M posts',hot:true,ig:'InvestimentoImobiliario',tik:'investimento imobiliario'},
-      {name:'#RendaPassivaImóveis',sub:'2,6M posts',hot:true,ig:'RendaPassivaImoveis',tik:'renda passiva imoveis'},
-      {name:'#FIIsBrasil',sub:'1,9M posts',ig:'FIIsBrasil',tik:'FII brasil'},
-      {name:'#LiberdadeFinanceiraBR',sub:'1,4M posts',ig:'LiberdadeFinanceiraBR',tik:'liberdade financeira brasil'},
-      {name:'#ImóvelComoInvestimento',sub:'870k posts',ig:'ImovelComoInvestimento',tik:'imovel como investimento'}
-    ],
-    videos:[
-      {emoji:'📊',plat:'TikTok',desc:'FII vs imóvel físico: decidi',type:'Comparativo',q:'FII vs imovel fisico 2025'},
-      {emoji:'💹',plat:'Reels',desc:'Quanto rende 1 apê alugado',type:'Dados reais',q:'quanto rende apartamento aluguel'},
-      {emoji:'🏢',plat:'TikTok',desc:'FII que paga acima do CDI',type:'Análise',q:'FII acima CDI brasil'},
-      {emoji:'📈',plat:'Reels',desc:'Minha carteira de imóveis',type:'Transparência',q:'carteira imóveis renda passiva'},
-      {emoji:'💡',plat:'TikTok',desc:'Multifamiliar: o segredo dos ricos',type:'Educativo',q:'multifamiliar investimento imovel'},
-      {emoji:'🧮',plat:'Reels',desc:'Como calcular yield on cost',type:'Tutorial',q:'yield on cost imovel calculo'}
-    ],
-    ideas:[
-      {
-        emoji:'📊',title:'"FII vs imóvel físico: qual escolher em 2025?"',
-        hook:'Coloquei R$200k em cada um — veja o resultado depois de 3 anos',
-        desc:'Comparativo direto com números reais ou simulados. Gera debate e comentários qualificados. Audiência sofisticada adora profundidade técnica.',
-        tags:['gold:#InvestimentoImobiliário','grn:Comentários','#FIIsBrasil','blu:Comparativo'],
-        tik:'FII vs imovel fisico',ig:'InvestimentoImobiliario',yt:'FII vs imóvel físico 2025 qual melhor'
-      },
-      {
-        emoji:'💹',title:'Transparência: quanto rende meu imóvel alugado',
-        hook:'Recebi R$X de aluguel esse mês — yield real de X% ao ano',
-        desc:'Números reais geram curiosidade e saves imensos. Mostre: valor do imóvel, aluguel, yield anual, custos ocultos.',
-        tags:['gold:Saves altíssimos','grn:Audiência qualificada','#RendaPassivaImóveis','blu:Transparência'],
-        tik:'renda passiva aluguel imovel real',ig:'RendaPassivaImoveis',yt:'renda passiva imóvel aluguel 2025'
-      },
-      {
-        emoji:'📈',title:'"Erros que quase me impediram de ter renda passiva"',
-        hook:'Cometi esse erro e atrasou minha independência financeira em 4 anos',
-        desc:'Storytelling vulnerável com lição financeira. Humaniza o especialista e cria conexão profunda. Alta retenção e forte CTA para consultoria.',
-        tags:['Storytelling','blu:Alta retenção','#LiberdadeFinanceiraBR','gold:CTA consultoria'],
-        tik:'erros investimento imovel',ig:'LiberdadeFinanceiraBR',yt:'erros investimento imóvel renda passiva'
-      },
-      {
-        emoji:'🧮',title:'Como calcular o yield real de um imóvel',
-        hook:'Antes de comprar qualquer imóvel para investir, faz esse cálculo',
-        desc:'Tutorial passo a passo do cálculo de yield on cost e cap rate. Conteúdo técnico acessível vira referência. Saves de longo prazo.',
-        tags:['gold:Saves longos','#ImóvelComoInvestimento','grn:Referência técnica','blu:Tutorial'],
-        tik:'yield on cost imovel calculo',ig:'ImovelComoInvestimento',yt:'como calcular yield imóvel investimento'
-      }
-    ]
+  investimento:{label:'Investimento Imobiliário',icon:'📊',alert:'Conteúdo sobre "renda passiva com imóveis" +390% esta semana — nicho explodindo no TikTok',
+    opp:[{num:'+390%',label:'Crescimento semanal',desc:'"Renda passiva imóveis" e "FII vs imóvel físico" são os temas mais buscados no TikTok imobiliário.'},{num:'11,8%',label:'Engagement record',desc:'Sub-nicho de investimento tem o maior engagement médio — audiência qualificada com poder de compra.'},{num:'FII',label:'Tema destaque',desc:'FIIs de papel vs tijolo, yield on cost e vacância física dominam os comentários.'}],
+    metrics:[{label:'Vídeos virais hoje',val:'644',sub:'+39% vs ontem',up:true},{label:'Visualizações 24h',val:'38M',sub:'audiência qualificada',up:true},{label:'Tema em alta',val:'FII vs Imóvel',sub:'51k saves médios'},{label:'Engagement médio',val:'11,8%',sub:'recorde do nicho',up:true}],
+    sounds:[{img:I.m1,name:'Money — Pink Floyd edit',sub:'19k vídeos hoje',hot:true,q:'money pink floyd imovel investimento',yt:'money pink floyd'},{img:I.m2,name:'Rich Girl — Hall & Oates remix',sub:'15k vídeos hoje',hot:true,q:'rich girl hall oates',yt:'rich girl hall and oates'},{img:I.m3,name:'7 Rings — Ariana Grande',sub:'13k vídeos hoje',q:'7 rings ariana grande',yt:'7 rings ariana grande'},{img:I.m1,name:'Started From The Bottom — Drake',sub:'9k vídeos hoje',q:'started from the bottom drake',yt:'started from the bottom drake'},{img:I.m2,name:'On Top of the World — Imagine D.',sub:'7k vídeos hoje',q:'on top of the world imagine dragons',yt:'on top of the world imagine dragons'}],
+    hashtags:[{img:I.invest,name:'#InvestimentoImobiliário',sub:'3,8M posts',hot:true,ig:'InvestimentoImobiliario',tik:'investimento imobiliario'},{img:I.money,name:'#RendaPassivaImóveis',sub:'2,6M posts',hot:true,ig:'RendaPassivaImoveis',tik:'renda passiva imoveis'},{img:I.chart,name:'#FIIsBrasil',sub:'1,9M posts',ig:'FIIsBrasil',tik:'FII brasil'},{img:I.city,name:'#LiberdadeFinanceiraBR',sub:'1,4M posts',ig:'LiberdadeFinanceiraBR',tik:'liberdade financeira brasil'},{img:I.apt,name:'#ImóvelComoInvestimento',sub:'870k posts',ig:'ImovelComoInvestimento',tik:'imovel como investimento'}],
+    videos:[{img:I.chart,plat:'TikTok',desc:'FII vs imóvel físico: decidi',type:'Comparativo',q:'FII vs imovel fisico 2025',yt:'FII vs imóvel físico 2025 qual melhor'},{img:I.money,plat:'Reels',desc:'Quanto rende 1 apê alugado',type:'Dados reais',q:'quanto rende apartamento aluguel brasil',yt:'quanto rende apartamento aluguel 2025'},{img:I.invest,plat:'TikTok',desc:'FII que paga acima do CDI',type:'Análise',q:'FII acima CDI brasil 2025',yt:'FII que paga acima do CDI 2025'},{img:I.apt,plat:'Reels',desc:'Minha carteira de imóveis',type:'Transparência',q:'carteira imoveis renda passiva real',yt:'carteira de imóveis renda passiva'},{img:I.luxury,plat:'TikTok',desc:'Multifamiliar: o segredo dos ricos',type:'Educativo',q:'multifamiliar investimento imovel brasil',yt:'investimento multifamiliar imóveis brasil'},{img:I.chart,plat:'Reels',desc:'Como calcular yield on cost',type:'Tutorial',q:'yield on cost imovel calculo como fazer',yt:'como calcular yield on cost imóvel'}],
+    ideas:[{img:I.invest,emoji:'📊',title:'"FII vs imóvel físico: qual escolher em 2025?"',hook:'Coloquei R$200k em cada um — veja o resultado depois de 3 anos',desc:'Comparativo direto com números reais ou simulados. Gera debate e comentários qualificados. Audiência sofisticada adora profundidade técnica.',tags:['gold:#InvestimentoImobiliário','grn:Comentários','#FIIsBrasil','blu:Comparativo'],tik:'FII vs imovel fisico',ig:'InvestimentoImobiliario',yt:'FII vs imóvel físico 2025 qual melhor'},{img:I.money,emoji:'💹',title:'Transparência: quanto rende meu imóvel alugado',hook:'Recebi R$X de aluguel esse mês — yield real de X% ao ano',desc:'Números reais geram curiosidade e saves imensos. Mostre: valor do imóvel, aluguel, yield anual, custos ocultos.',tags:['gold:Saves altíssimos','grn:Audiência qualificada','#RendaPassivaImóveis','blu:Transparência'],tik:'renda passiva aluguel imovel real',ig:'RendaPassivaImoveis',yt:'renda passiva imóvel aluguel 2025'},{img:I.chart,emoji:'📈',title:'"Erros que quase me impediram de ter renda passiva"',hook:'Cometi esse erro e atrasou minha independência financeira em 4 anos',desc:'Storytelling vulnerável com lição financeira. Humaniza o especialista e cria conexão profunda. Alta retenção e forte CTA para consultoria.',tags:['Storytelling','blu:Alta retenção','#LiberdadeFinanceiraBR','gold:CTA consultoria'],tik:'erros investimento imovel renda passiva',ig:'LiberdadeFinanceiraBR',yt:'erros investimento imóvel renda passiva'},{img:I.invest,emoji:'🧮',title:'Como calcular o yield real de um imóvel',hook:'Antes de comprar qualquer imóvel para investir, faz esse cálculo',desc:'Tutorial passo a passo do cálculo de yield on cost e cap rate. Conteúdo técnico acessível vira referência. Saves de longo prazo.',tags:['gold:Saves longos','#ImóvelComoInvestimento','grn:Referência técnica','blu:Tutorial'],tik:'yield on cost imovel calculo',ig:'ImovelComoInvestimento',yt:'como calcular yield imóvel investimento'}]
   },
-  aluguel:{
-    label:'Aluguel / Renda Passiva', icon:'🏢',
-    alert:'Conteúdo sobre "airbnb vs aluguel fixo" atingiu 6M views em 24h — replicar formato agora',
-    tiktokQ:'airbnb vs aluguel fixo brasil', igQ:'AluguelNoBrasil',
-    opp:[
-      {num:'6M',label:'Views em 24h',desc:'"Airbnb vs aluguel fixo" é o tema do momento. Comparativos com dados reais dominam o feed.'},
-      {num:'+28%',label:'Crescimento no Reels',desc:'Instagram Reels superando o TikTok neste sub-nicho. Público de proprietários prefere o Reels.'},
-      {num:'Curto prazo',label:'Formato destaque',desc:'Locação por temporada e Airbnb em alta. Gestão de imóvel por aplicativos cresce forte.'}
-    ],
-    metrics:[
-      {label:'Vídeos virais hoje',val:'738',sub:'+18% vs ontem',up:true},
-      {label:'Visualizações 24h',val:'44M',sub:'TikTok + Reels',up:true},
-      {label:'Tema em alta',val:'Airbnb vs Fixo',sub:'47k saves médios'},
-      {label:'Engagement médio',val:'10,2%',sub:'acima da média',up:true}
-    ],
-    sounds:[
-      {name:'Bem-Vindo — Baco Exu do Blues',sub:'16k vídeos hoje',hot:true,q:'bem vindo baco exu do blues'},
-      {name:'Casa Amarela — Vitor Kley',sub:'14k vídeos hoje',hot:true,q:'casa amarela vitor kley'},
-      {name:'All I Want For Christmas remix',sub:'11k vídeos hoje',q:'all i want for christmas remix'},
-      {name:'Home — Michael Bublé edit',sub:'8k vídeos hoje',q:'home michael buble'},
-      {name:'Lugar Nenhum — Criolo',sub:'7k vídeos hoje',q:'lugar nenhum criolo'}
-    ],
-    hashtags:[
-      {name:'#AluguelNoBrasil',sub:'2,8M posts',hot:true,ig:'AluguelNoBrasil',tik:'aluguel no brasil'},
-      {name:'#Airbnb2025',sub:'2,1M posts',hot:true,ig:'Airbnb2025',tik:'airbnb 2025 brasil'},
-      {name:'#ImóvelParaAlugar',sub:'1,5M posts',ig:'ImovelParaAlugar',tik:'imovel para alugar'},
-      {name:'#RendaPassivaAluguel',sub:'1,1M posts',ig:'RendaPassivaAluguel',tik:'renda passiva aluguel'},
-      {name:'#ProprietárioDeImóvel',sub:'670k posts',ig:'ProprietarioDeImovel',tik:'proprietario de imovel'}
-    ],
-    videos:[
-      {emoji:'🏠',plat:'TikTok',desc:'Airbnb vs aluguel fixo: números',type:'Comparativo',q:'airbnb vs aluguel fixo numeros reais'},
-      {emoji:'🛋️',plat:'Reels',desc:'Meu apê Airbnb em SP',type:'Tour',q:'apartamento airbnb sao paulo tour'},
-      {emoji:'💰',plat:'TikTok',desc:'Quanto ganhei no Airbnb em jan',type:'Transparência',q:'quanto ganhei airbnb janeiro'},
-      {emoji:'📱',plat:'Reels',desc:'Gerir imóvel à distância',type:'Tutorial',q:'gerenciar imovel distancia aplicativos'},
-      {emoji:'🔧',plat:'TikTok',desc:'Quanto gasto de manutenção',type:'Dados reais',q:'custo manutencao imovel aluguel'},
-      {emoji:'🏘️',plat:'Reels',desc:'Tenho 3 imóveis — veja a renda',type:'Transparência',q:'tres imoveis renda passiva aluguel'}
-    ],
-    ideas:[
-      {
-        emoji:'🏠',title:'"Airbnb vs aluguel fixo: fiz os dois — veja os números"',
-        hook:'Mesmo imóvel, dois modelos — a diferença de renda vai te surpreender',
-        desc:'Comparativo direto com receita, ocupação e custos de cada modelo. Proprietários divididos entre os dois modelos adoram esse debate.',
-        tags:['gold:Viral garantido','#Airbnb2025','grn:Debate','blu:Comparativo'],
-        tik:'airbnb vs aluguel fixo brasil',ig:'Airbnb2025',yt:'airbnb vs aluguel fixo qual melhor 2025'
-      },
-      {
-        emoji:'💰',title:'Transparência: faturamento mensal do meu imóvel',
-        hook:'Recebi R$X em janeiro — veja como calcular o yield real do seu imóvel',
-        desc:'Receita real + custos reais = credibilidade máxima. Gera saves e seguidores qualificados. Público de proprietários se identifica fortemente.',
-        tags:['gold:Saves altos','grn:Seguidores qualificados','#RendaPassivaAluguel','blu:Transparência'],
-        tik:'faturamento imovel aluguel real',ig:'RendaPassivaAluguel',yt:'quanto rende imovel aluguel 2025'
-      },
-      {
-        emoji:'📱',title:'Como gerencio meu imóvel sem estar presente',
-        hook:'Moro em SP, meu imóvel está no Rio — veja o sistema que uso',
-        desc:'Mostre ferramentas digitais, plataformas de gestão e dicas de manutenção remota. Alta relevância para investidores com imóveis em outras cidades.',
-        tags:['Tutorial','blu:Ferramentas','#ProprietárioDeImóvel','gold:Nicho específico'],
-        tik:'gerenciar imovel distancia aplicativos',ig:'ProprietarioDeImovel',yt:'gerenciar imóvel à distância como fazer'
-      },
-      {
-        emoji:'🛋️',title:'Tour: apê decorado para maximizar avaliação no Airbnb',
-        hook:'Investi R$4k na decoração e aumentei R$800 por mês na renda',
-        desc:'Tour rápido do imóvel antes/depois da decoração estratégica. Intersecção entre decoração e investimento — dois nichos, alcance dobrado.',
-        tags:['gold:Alto alcance','#Airbnb2025','grn:ROI decoração','blu:Tour'],
-        tik:'decoracao apartamento airbnb',ig:'Airbnb2025',yt:'decorar apartamento airbnb aumentar renda'
-      }
-    ]
+  aluguel:{label:'Aluguel / Renda Passiva',icon:'🏢',alert:'Conteúdo sobre "airbnb vs aluguel fixo" atingiu 6M views em 24h — replicar formato agora',
+    opp:[{num:'6M',label:'Views em 24h',desc:'"Airbnb vs aluguel fixo" é o tema do momento. Comparativos com dados reais dominam o feed.'},{num:'+28%',label:'Crescimento no Reels',desc:'Instagram Reels superando o TikTok neste sub-nicho. Público de proprietários prefere o Reels.'},{num:'Curto prazo',label:'Formato destaque',desc:'Locação por temporada e Airbnb em alta. Gestão de imóvel por aplicativos cresce forte.'}],
+    metrics:[{label:'Vídeos virais hoje',val:'738',sub:'+18% vs ontem',up:true},{label:'Visualizações 24h',val:'44M',sub:'TikTok + Reels',up:true},{label:'Tema em alta',val:'Airbnb vs Fixo',sub:'47k saves médios'},{label:'Engagement médio',val:'10,2%',sub:'acima da média',up:true}],
+    sounds:[{img:I.m1,name:'Bem-Vindo — Baco Exu do Blues',sub:'16k vídeos hoje',hot:true,q:'bem vindo baco exu do blues',yt:'bem vindo baco exu do blues'},{img:I.m2,name:'Casa Amarela — Vitor Kley',sub:'14k vídeos hoje',hot:true,q:'casa amarela vitor kley',yt:'casa amarela vitor kley'},{img:I.m3,name:'All I Want For Christmas remix',sub:'11k vídeos hoje',q:'all i want for christmas remix',yt:'all i want for christmas mariah carey'},{img:I.m1,name:'Home — Michael Bublé edit',sub:'8k vídeos hoje',q:'home michael buble',yt:'home michael bublé'},{img:I.m2,name:'Lugar Nenhum — Criolo',sub:'7k vídeos hoje',q:'lugar nenhum criolo',yt:'lugar nenhum criolo'}],
+    hashtags:[{img:I.rent,name:'#AluguelNoBrasil',sub:'2,8M posts',hot:true,ig:'AluguelNoBrasil',tik:'aluguel no brasil'},{img:I.airbnb,name:'#Airbnb2025',sub:'2,1M posts',hot:true,ig:'Airbnb2025',tik:'airbnb 2025 brasil'},{img:I.apt,name:'#ImóvelParaAlugar',sub:'1,5M posts',ig:'ImovelParaAlugar',tik:'imovel para alugar'},{img:I.money,name:'#RendaPassivaAluguel',sub:'1,1M posts',ig:'RendaPassivaAluguel',tik:'renda passiva aluguel'},{img:I.key,name:'#ProprietárioDeImóvel',sub:'670k posts',ig:'ProprietarioDeImovel',tik:'proprietario de imovel'}],
+    videos:[{img:I.airbnb,plat:'TikTok',desc:'Airbnb vs aluguel fixo: números',type:'Comparativo',q:'airbnb vs aluguel fixo numeros reais',yt:'airbnb vs aluguel fixo qual melhor 2025'},{img:I.decor,plat:'Reels',desc:'Meu apê Airbnb em SP',type:'Tour',q:'apartamento airbnb sao paulo tour',yt:'apartamento airbnb são paulo tour'},{img:I.money,plat:'TikTok',desc:'Quanto ganhei no Airbnb em jan',type:'Transparência',q:'quanto ganhei airbnb janeiro faturamento',yt:'quanto ganhei airbnb janeiro'},{img:I.apt,plat:'Reels',desc:'Gerir imóvel à distância',type:'Tutorial',q:'gerenciar imovel distancia aplicativos',yt:'gerenciar imóvel à distância como fazer'},{img:I.rent,plat:'TikTok',desc:'Quanto gasto de manutenção',type:'Dados reais',q:'custo manutencao imovel aluguel real',yt:'custo manutenção imóvel aluguel'},{img:I.invest,plat:'Reels',desc:'Tenho 3 imóveis — veja a renda',type:'Transparência',q:'tres imoveis renda passiva aluguel real',yt:'três imóveis renda passiva aluguel'}],
+    ideas:[{img:I.airbnb,emoji:'🏠',title:'"Airbnb vs aluguel fixo: fiz os dois — veja os números"',hook:'Mesmo imóvel, dois modelos — a diferença de renda vai te surpreender',desc:'Comparativo direto com receita, ocupação e custos de cada modelo. Proprietários divididos entre os dois modelos adoram esse debate.',tags:['gold:Viral garantido','#Airbnb2025','grn:Debate','blu:Comparativo'],tik:'airbnb vs aluguel fixo brasil',ig:'Airbnb2025',yt:'airbnb vs aluguel fixo qual melhor 2025'},{img:I.money,emoji:'💰',title:'Transparência: faturamento mensal do meu imóvel',hook:'Recebi R$X em janeiro — veja como calcular o yield real do seu imóvel',desc:'Receita real + custos reais = credibilidade máxima. Gera saves e seguidores qualificados. Público de proprietários se identifica fortemente.',tags:['gold:Saves altos','grn:Seguidores qualificados','#RendaPassivaAluguel','blu:Transparência'],tik:'faturamento imovel aluguel real',ig:'RendaPassivaAluguel',yt:'quanto rende imóvel aluguel 2025'},{img:I.apt,emoji:'📱',title:'Como gerencio meu imóvel sem estar presente',hook:'Moro em SP, meu imóvel está no Rio — veja o sistema que uso',desc:'Mostre ferramentas digitais, plataformas de gestão e dicas de manutenção remota. Alta relevância para investidores com imóveis em outras cidades.',tags:['Tutorial','blu:Ferramentas','#ProprietárioDeImóvel','gold:Nicho específico'],tik:'gerenciar imovel distancia aplicativos',ig:'ProprietarioDeImovel',yt:'gerenciar imóvel à distância como fazer'},{img:I.decor,emoji:'🛋️',title:'Tour: apê decorado para maximizar avaliação no Airbnb',hook:'Investi R$4k na decoração e aumentei R$800 por mês na renda',desc:'Tour rápido do imóvel antes/depois da decoração estratégica. Intersecção entre decoração e investimento — dois nichos, alcance dobrado.',tags:['gold:Alto alcance','#Airbnb2025','grn:ROI decoração','blu:Tour'],tik:'decoracao apartamento airbnb',ig:'Airbnb2025',yt:'decorar apartamento airbnb aumentar renda'}]
   },
-  corretor:{
-    label:'Corretor de Imóveis', icon:'👔',
-    alert:'Conteúdo de bastidores do corretor viralizando — "um dia na vida" +260% esta semana',
-    tiktokQ:'corretor de imoveis bastidores', igQ:'CorretorDeImoveis',
-    opp:[
-      {num:'+260%',label:'Formato em ascensão',desc:'"Um dia na vida do corretor" e tour de imóvel dominam o feed. Autenticidade convertendo em leads.'},
-      {num:'63%',label:'Leads pelo TikTok',desc:'Corretores relatam que 63% dos novos contatos vieram de redes sociais em 2025.'},
-      {num:'4,2s',label:'Hook ideal',desc:'Vídeos que mostram o imóvel nos primeiros 4 segundos têm 3x mais retenção.'}
-    ],
-    metrics:[
-      {label:'Vídeos virais hoje',val:'1.124',sub:'+26% vs ontem',up:true},
-      {label:'Visualizações 24h',val:'52M',sub:'crescendo rápido',up:true},
-      {label:'Formato campeão',val:'Tour + preço',sub:'58k views médios'},
-      {label:'Leads / 1k views',val:'1,4',sub:'melhor que outros nichos',up:true}
-    ],
-    sounds:[
-      {name:'Tá Tranquilo — Tropkillaz',sub:'28k vídeos hoje',hot:true,q:'tá tranquilo tropkillaz'},
-      {name:'Levitating — Dua Lipa',sub:'23k vídeos hoje',hot:true,q:'levitating dua lipa'},
-      {name:'Blinding Lights — The Weeknd',sub:'18k vídeos hoje',q:'blinding lights the weeknd'},
-      {name:"Beggin' — Maneskin",sub:'14k vídeos hoje',q:"beggin' maneskin"},
-      {name:'Pagão — Pabllo Vittar remix',sub:'10k vídeos hoje',q:'pagão pabllo vittar'}
-    ],
-    hashtags:[
-      {name:'#CorretorDeImóveis',sub:'3,6M posts',hot:true,ig:'CorretorDeImoveis',tik:'corretor de imoveis'},
-      {name:'#CRECIBrasil',sub:'1,9M posts',hot:true,ig:'CRECIBrasil',tik:'CRECI brasil'},
-      {name:'#TourDeImóvel',sub:'1,7M posts',ig:'TourDeImovel',tik:'tour de imovel'},
-      {name:'#VendasDeImóveis',sub:'1,3M posts',ig:'VendasDeImoveis',tik:'vendas de imoveis'},
-      {name:'#CorretorDigital',sub:'780k posts',ig:'CorretorDigital',tik:'corretor digital'}
-    ],
-    videos:[
-      {emoji:'🤵',plat:'TikTok',desc:'Um dia na vida do corretor',type:'Bastidores',q:'um dia na vida corretor imoveis'},
-      {emoji:'🏰',plat:'Reels',desc:'Tour mansão R$12M — de verdade',type:'Tour luxo',q:'tour mansao luxo brasil'},
-      {emoji:'💼',plat:'TikTok',desc:'Como me tornei corretor em 90 dias',type:'Jornada',q:'como ser corretor de imoveis CRECI'},
-      {emoji:'📞',plat:'Reels',desc:'Minhas comissões esse mês',type:'Transparência',q:'comissão corretor imovel quanto ganha'},
-      {emoji:'🏡',plat:'TikTok',desc:'Apê 80m² em Ipanema — preço?',type:'Tour',q:'apartamento ipanema rio de janeiro preco'},
-      {emoji:'📲',plat:'Reels',desc:'Como gero leads pelo TikTok',type:'Educativo',q:'corretor de imoveis tiktok leads'}
-    ],
-    ideas:[
-      {
-        emoji:'🤵',title:'"Um dia na vida do corretor de imóveis"',
-        hook:'06h da manhã já no primeiro imóvel — esse é o dia do corretor que ninguém vê',
-        desc:'Bastidores autênticos da rotina geram enorme identificação e humanizam o profissional. Formato que mais cresce no nicho em 2025.',
-        tags:['gold:+260% alcance','grn:Seguidores','#CorretorDeImóveis','blu:Bastidores'],
-        tik:'um dia na vida corretor imoveis',ig:'CorretorDeImoveis',yt:'rotina corretor de imóveis dia a dia'
-      },
-      {
-        emoji:'🏡',title:'Tour imóvel com preço revelado no final',
-        hook:'Entra comigo nesse imóvel — você consegue adivinhar o preço?',
-        desc:'Tour rápido câmera na mão, 30–40 segundos, preço revelado no último segundo. Aumenta retenção até o final. Gera comentários de engajamento.',
-        tags:['gold:#TourDeImóvel','grn:Retenção alta','blu:Engajamento','CTA direto'],
-        tik:'tour imovel preco revelado',ig:'TourDeImovel',yt:'tour imóvel real preço brasil'
-      },
-      {
-        emoji:'📞',title:'Transparência: minha comissão esse mês',
-        hook:'Fechei X vendas em [mês] — veja quanto ganhei de comissão',
-        desc:'Transparência financeira gera curiosidade massiva e atrai tanto clientes quanto novos corretores. Posiciona autoridade e CTA duplo.',
-        tags:['gold:Viral garantido','grn:CTA duplo','#VendasDeImóveis','blu:Transparência'],
-        tik:'comissao corretor imovel quanto ganha',ig:'VendasDeImoveis',yt:'corretor de imóveis quanto ganha comissão'
-      },
-      {
-        emoji:'📲',title:'"Como gero leads todos os dias pelo TikTok"',
-        hook:'Parei de ligar a frio — hoje os clientes me procuram por aqui',
-        desc:'Conteúdo para outros corretores — atrai parceiros e posiciona como referência digital. Gera convites para palestras e alta conversão.',
-        tags:['#CorretorDigital','blu:Autoridade','gold:Produto próprio','grn:Parceiros'],
-        tik:'corretor de imoveis tiktok como usar',ig:'CorretorDigital',yt:'tiktok para corretor de imóveis como gerar leads'
-      }
-    ]
+  corretor:{label:'Corretor de Imóveis',icon:'👔',alert:'Conteúdo de bastidores do corretor viralizando — "um dia na vida" +260% esta semana',
+    opp:[{num:'+260%',label:'Formato em ascensão',desc:'"Um dia na vida do corretor" e tour de imóvel dominam o feed. Autenticidade convertendo em leads.'},{num:'63%',label:'Leads pelo TikTok',desc:'Corretores relatam que 63% dos novos contatos vieram de redes sociais em 2025.'},{num:'4,2s',label:'Hook ideal',desc:'Vídeos que mostram o imóvel nos primeiros 4 segundos têm 3x mais retenção.'}],
+    metrics:[{label:'Vídeos virais hoje',val:'1.124',sub:'+26% vs ontem',up:true},{label:'Visualizações 24h',val:'52M',sub:'crescendo rápido',up:true},{label:'Formato campeão',val:'Tour + preço',sub:'58k views médios'},{label:'Leads / 1k views',val:'1,4',sub:'melhor que outros nichos',up:true}],
+    sounds:[{img:I.m1,name:'Tá Tranquilo — Tropkillaz',sub:'28k vídeos hoje',hot:true,q:'tá tranquilo tropkillaz corretor',yt:'tá tranquilo tropkillaz'},{img:I.m2,name:'Levitating — Dua Lipa',sub:'23k vídeos hoje',hot:true,q:'levitating dua lipa',yt:'levitating dua lipa'},{img:I.m3,name:'Blinding Lights — The Weeknd',sub:'18k vídeos hoje',q:'blinding lights the weeknd',yt:'blinding lights the weeknd'},{img:I.m1,name:"Beggin' — Maneskin",sub:'14k vídeos hoje',q:'beggin maneskin',yt:"beggin' maneskin"},{img:I.m2,name:'Pagão — Pabllo Vittar remix',sub:'10k vídeos hoje',q:'pagão pabllo vittar',yt:'pagão pabllo vittar'}],
+    hashtags:[{img:I.agent,name:'#CorretorDeImóveis',sub:'3,6M posts',hot:true,ig:'CorretorDeImoveis',tik:'corretor de imoveis'},{img:I.key,name:'#CRECIBrasil',sub:'1,9M posts',hot:true,ig:'CRECIBrasil',tik:'CRECI brasil'},{img:I.tour,name:'#TourDeImóvel',sub:'1,7M posts',ig:'TourDeImovel',tik:'tour de imovel'},{img:I.money,name:'#VendasDeImóveis',sub:'1,3M posts',ig:'VendasDeImoveis',tik:'vendas de imoveis'},{img:I.city,name:'#CorretorDigital',sub:'780k posts',ig:'CorretorDigital',tik:'corretor digital'}],
+    videos:[{img:I.agent,plat:'TikTok',desc:'Um dia na vida do corretor',type:'Bastidores',q:'um dia na vida corretor imoveis',yt:'um dia na vida corretor de imóveis'},{img:I.luxury,plat:'Reels',desc:'Tour mansão R$12M — de verdade',type:'Tour luxo',q:'tour mansao luxo brasil preco',yt:'tour mansão luxo brasil'},{img:I.key,plat:'TikTok',desc:'Como me tornei corretor em 90 dias',type:'Jornada',q:'como ser corretor de imoveis CRECI',yt:'como se tornar corretor de imóveis'},{img:I.money,plat:'Reels',desc:'Minhas comissões esse mês',type:'Transparência',q:'comissao corretor imovel quanto ganha',yt:'corretor de imóveis quanto ganha comissão'},{img:I.apt,plat:'TikTok',desc:'Apê 80m² em Ipanema — preço?',type:'Tour',q:'apartamento ipanema rio de janeiro preco',yt:'apartamento ipanema rio de janeiro preço'},{img:I.chart,plat:'Reels',desc:'Como gero leads pelo TikTok',type:'Educativo',q:'corretor de imoveis tiktok leads como usar',yt:'tiktok para corretor de imóveis leads'}],
+    ideas:[{img:I.agent,emoji:'🤵',title:'"Um dia na vida do corretor de imóveis"',hook:'06h da manhã já no primeiro imóvel — esse é o dia do corretor que ninguém vê',desc:'Bastidores autênticos da rotina geram enorme identificação e humanizam o profissional. Formato que mais cresce no nicho em 2025.',tags:['gold:+260% alcance','grn:Seguidores','#CorretorDeImóveis','blu:Bastidores'],tik:'um dia na vida corretor imoveis',ig:'CorretorDeImoveis',yt:'rotina corretor de imóveis dia a dia'},{img:I.tour,emoji:'🏡',title:'Tour imóvel com preço revelado no final',hook:'Entra comigo nesse imóvel — você consegue adivinhar o preço?',desc:'Tour rápido câmera na mão, 30–40 segundos, preço revelado no último segundo. Aumenta retenção até o final. Gera comentários de engajamento.',tags:['gold:#TourDeImóvel','grn:Retenção alta','blu:Engajamento','CTA direto'],tik:'tour imovel preco revelado brasil',ig:'TourDeImovel',yt:'tour imóvel real preço brasil'},{img:I.money,emoji:'📞',title:'Transparência: minha comissão esse mês',hook:'Fechei X vendas em [mês] — veja quanto ganhei de comissão',desc:'Transparência financeira gera curiosidade massiva e atrai tanto clientes quanto novos corretores. Posiciona autoridade e CTA duplo.',tags:['gold:Viral garantido','grn:CTA duplo','#VendasDeImóveis','blu:Transparência'],tik:'comissao corretor imovel quanto ganha',ig:'VendasDeImoveis',yt:'corretor de imóveis quanto ganha comissão'},{img:I.chart,emoji:'📲',title:'"Como gero leads todos os dias pelo TikTok"',hook:'Parei de ligar a frio — hoje os clientes me procuram por aqui',desc:'Conteúdo para outros corretores — atrai parceiros e posiciona como referência digital. Gera convites para palestras e alta conversão.',tags:['#CorretorDigital','blu:Autoridade','gold:Produto próprio','grn:Parceiros'],tik:'corretor de imoveis tiktok como usar',ig:'CorretorDigital',yt:'tiktok para corretor de imóveis como gerar leads'}]
   }
 };
-
-let currentSub = 'geral';
-let currentPlatform = 'all';
-
-function setSub(sub, el) {
-  currentSub = sub;
-  document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  const d = SUBS[sub];
-  document.getElementById('mainTitle').textContent = d.icon + ' ' + d.label + ' — Tendências Virais';
-  document.getElementById('alertText').innerHTML = '<strong>Novo viral detectado:</strong> ' + d.alert;
-  document.getElementById('alertBar').style.display = 'flex';
-  render();
-}
-
-function setPlatform(p, el) {
-  currentPlatform = p;
-  document.querySelectorAll('.ptog').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  const labels = { all:'TikTok + Instagram Reels', tiktok:'TikTok apenas', reels:'Instagram Reels apenas' };
-  document.getElementById('mainSub').innerHTML = labels[p] + ' · Últimas 24h · <span style="color:var(--green)">● Ao vivo</span>';
-}
-
-function refresh() {
-  const icon = document.getElementById('refreshIcon');
-  icon.style.animation = 'spin .8s linear infinite';
-  icon.style.display = 'inline-block';
-  setTimeout(() => {
-    icon.style.animation = '';
-    const now = new Date();
-    document.getElementById('sidebarTime').textContent = 'Atualizado: ' + now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  }, 1000);
-}
-
-function render() {
-  const d = SUBS[currentSub];
-
-  // Oportunidade
-  document.getElementById('oppBanner').innerHTML = d.opp.map((o,i) => `
-    ${i>0?'<hr class="opp-divider">':''}
-    <div class="opp-item">
-      <div class="opp-num">${o.num}</div>
-      <div class="opp-info">
-        <div class="opp-label">${o.label}</div>
-        <div class="opp-desc">${o.desc}</div>
-      </div>
-    </div>
-  `).join('');
-
-  // Metrics
-  document.getElementById('metricsRow').innerHTML = d.metrics.map(m => `
-    <div class="metric">
-      <div class="metric-label">${m.label}</div>
-      <div class="metric-val">${m.val}</div>
-      <div class="metric-sub${m.up?' up':''}">${m.sub}</div>
-    </div>
-  `).join('');
-
-  // Sounds
-  document.getElementById('soundsList').innerHTML = d.sounds.map((s,i) => `
-    <div class="trend-item">
-      <div class="t-rank">${i+1}</div>
-      <div class="t-icon">🎵</div>
-      <div class="t-info">
-        <div class="t-name">${s.name}</div>
-        <div class="t-sub">${s.sub}</div>
-      </div>
-      ${s.hot?'<span class="viral-pill">viral</span>':''}
-      <div class="t-actions">
-        <button class="t-btn tik" onclick="tiktokSearch('${s.q}')">TikTok</button>
-      </div>
-    </div>
-  `).join('');
-
-  // Hashtags
-  document.getElementById('hashtagsList').innerHTML = d.hashtags.map((h,i) => `
-    <div class="trend-item">
-      <div class="t-rank">${i+1}</div>
-      <div class="t-icon" style="font-size:12px;font-weight:700;color:var(--text3)">#</div>
-      <div class="t-info">
-        <div class="t-name">${h.name}</div>
-        <div class="t-sub">${h.sub}</div>
-      </div>
-      ${h.hot?'<span class="new-pill">+alta</span>':''}
-      <div class="t-actions">
-        <button class="t-btn tik" onclick="tiktokSearch('${h.tik}')">TikTok</button>
-        <button class="t-btn ig" onclick="igSearch('${h.ig}')">Reels</button>
-      </div>
-    </div>
-  `).join('');
-
-  // Videos
-  document.getElementById('videoGrid').innerHTML = d.videos.map(v => `
-    <div class="video-card">
-      <div class="video-thumb">
-        ${v.emoji}
-        <span class="video-plat-badge">${v.plat}</span>
-      </div>
-      <div class="video-info">
-        <div class="video-creator">${v.type}</div>
-        <div class="video-desc">${v.desc}</div>
-        <div class="video-btns">
-          <button class="vbtn tiktok" onclick="tiktokSearch('${v.q}')">🎵 TikTok</button>
-          <button class="vbtn insta" onclick="igSearch('${v.q}')">📸 Reels</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-
-  // Ideas
-  document.getElementById('ideaList').innerHTML = d.ideas.map(idea => {
-    const tagHtml = idea.tags.map(t => {
-      if(t.startsWith('gold:')) return `<span class="tag gold">${t.slice(5)}</span>`;
-      if(t.startsWith('grn:')) return `<span class="tag grn">${t.slice(4)}</span>`;
-      if(t.startsWith('blu:')) return `<span class="tag blu">${t.slice(4)}</span>`;
-      return `<span class="tag">${t}</span>`;
-    }).join('');
-    return `
-    <div class="idea-card">
-      <div class="idea-icon">${idea.emoji}</div>
-      <div class="idea-body">
-        <div class="idea-title">${idea.title}</div>
-        <div class="idea-hook-box">
-          <span class="idea-hook-text">💡 "${idea.hook}"</span>
-          <button class="copy-btn" onclick="copyText('${idea.hook.replace(/'/g,"\\'")}', this)">copiar hook</button>
-        </div>
-        <div class="idea-desc">${idea.desc}</div>
-        <div class="idea-tags">${tagHtml}</div>
-        <div class="idea-actions">
-          <button class="ia-btn tik" onclick="tiktokSearch('${idea.tik}')">🎵 Buscar no TikTok</button>
-          <button class="ia-btn ig" onclick="igSearch('${idea.ig}')">📸 Ver no Reels</button>
-          <button class="ia-btn yt" onclick="ytSearch('${idea.yt}')">▶ YouTube</button>
-        </div>
-      </div>
-    </div>`;
+let currentSub='geral';
+function setSub(sub,el){currentSub=sub;document.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');const d=SUBS[sub];document.getElementById('mainTitle').textContent=d.icon+' '+d.label+' — Tendências Virais';document.getElementById('alertText').innerHTML='<strong>Novo viral detectado:</strong> '+d.alert;document.getElementById('alertBar').style.display='flex';render()}
+function setPlatform(p,el){document.querySelectorAll('.ptog').forEach(b=>b.classList.remove('active'));el.classList.add('active');const lbl={all:'TikTok + Instagram Reels',tiktok:'TikTok apenas',reels:'Instagram Reels apenas'};document.getElementById('mainSub').innerHTML=lbl[p]+' · Últimas 24h · <span style="color:var(--green)">● Ao vivo</span>'}
+function refresh(){const i=document.getElementById('ri');i.style.display='inline-block';i.style.animation='spin .8s linear infinite';setTimeout(()=>{i.style.animation='';document.getElementById('sidebarTime').textContent='Atualizado: '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})},1000)}
+function render(){
+  const d=SUBS[currentSub],cr=CREATORS[currentSub];
+  document.getElementById('oppBanner').innerHTML=d.opp.map((o,i)=>`${i>0?'<hr class="opp-divider">':''}<div class="opp-item"><div class="opp-num">${o.num}</div><div class="opp-info"><div class="opp-label">${o.label}</div><div class="opp-desc">${o.desc}</div></div></div>`).join('');
+  document.getElementById('metricsRow').innerHTML=d.metrics.map(m=>`<div class="metric"><div class="metric-label">${m.label}</div><div class="metric-val">${m.val}</div><div class="metric-sub${m.up?' up':''}">${m.sub}</div></div>`).join('');
+  document.getElementById('soundsList').innerHTML=d.sounds.map((s,i)=>`<div class="trend-item"><div class="t-rank">${i+1}</div><img class="t-img" src="${s.img}" alt=""><div class="t-info"><div class="t-name">${s.name}</div><div class="t-sub">${s.sub}</div></div>${s.hot?'<span class="viral-pill">viral</span>':''}<div class="t-actions"><button class="t-btn" onclick="tiktokSearch('${s.q}')">TikTok</button><button class="t-btn yt" onclick="ytSearch('${s.yt}')">YouTube</button></div></div>`).join('');
+  document.getElementById('hashtagsList').innerHTML=d.hashtags.map((h,i)=>`<div class="trend-item"><div class="t-rank">${i+1}</div><img class="t-img" src="${h.img}" alt=""><div class="t-info"><div class="t-name">${h.name}</div><div class="t-sub">${h.sub}</div></div>${h.hot?'<span class="new-pill">+alta</span>':''}<div class="t-actions"><button class="t-btn" onclick="tiktokSearch('${h.tik}')">TikTok</button><button class="t-btn ig" onclick="igTag('${h.ig}')">Reels</button></div></div>`).join('');
+  document.getElementById('videoGrid').innerHTML=d.videos.map(v=>`<div class="video-card"><div class="video-thumb-wrap"><img class="video-thumb" src="${v.img}" alt="${v.desc}"><span class="video-plat-badge">${v.plat}</span></div><div class="video-info"><div class="video-type">${v.type}</div><div class="video-desc">${v.desc}</div><div class="video-btns"><button class="vbtn" onclick="tiktokSearch('${v.q}')">🎵 TikTok</button><button class="vbtn insta" onclick="igTag('${v.q.replace(/\s+/g,'')}')">📸 Reels</button><button class="vbtn ytb" onclick="ytSearch('${v.yt}')">▶ YT</button></div></div></div>`).join('');
+  document.getElementById('creatorsGrid').innerHTML=cr.map(c=>`<div class="creator-card"><img class="creator-cover" src="${c.cover}" alt="${c.name}"><div class="creator-body"><div class="creator-avatar-row"><img class="creator-avatar" src="${c.avatar}" alt="${c.name}"><div><div class="creator-name">${c.name}</div><div class="creator-handle">@${c.handle}</div></div></div><div class="creator-stats"><span class="creator-stat"><span>${c.followers}</span> seg.</span><span class="creator-stat"><span>${c.posts}</span> posts</span></div><div class="creator-desc">${c.desc}</div><div class="creator-btns"><button class="cr-btn" onclick="tiktokUser('${c.tik}')">🎵 TikTok</button><button class="cr-btn ig" onclick="igUser('${c.ig}')">📸 Instagram</button></div></div></div>`).join('');
+  document.getElementById('ideaList').innerHTML=d.ideas.map(idea=>{
+    const tg=idea.tags.map(t=>{if(t.startsWith('gold:'))return`<span class="tag gold">${t.slice(5)}</span>`;if(t.startsWith('grn:'))return`<span class="tag grn">${t.slice(4)}</span>`;if(t.startsWith('blu:'))return`<span class="tag blu">${t.slice(4)}</span>`;return`<span class="tag">${t}</span>`}).join('');
+    const he=idea.hook.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    return`<div class="idea-card"><img class="idea-img" src="${idea.img}" alt="${idea.title}"><div class="idea-body"><div class="idea-title">${idea.emoji} ${idea.title}</div><div class="idea-hook-box"><span class="idea-hook-text">💡 "${idea.hook}"</span><button class="copy-btn" onclick="copyText('${he}',this)">copiar hook</button></div><div class="idea-desc">${idea.desc}</div><div class="idea-tags">${tg}</div><div class="idea-actions"><button class="ia-btn" onclick="tiktokSearch('${idea.tik}')">🎵 Buscar TikTok</button><button class="ia-btn ig" onclick="igTag('${idea.ig}')">📸 Ver Reels</button><button class="ia-btn yt" onclick="ytSearch('${idea.yt}')">▶ YouTube</button></div></div></div>`;
   }).join('');
 }
-
 render();
 </script>
 </body>
